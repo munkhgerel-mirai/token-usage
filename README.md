@@ -1,6 +1,6 @@
 # AI-DLC Project Template
 
-A simple starter repo for the **AI-Driven Development Lifecycle (AI-DLC)**(https://prod.d13rzhkk8cj2z0.amplifyapp.com).
+A simple starter repo for the **[AI-Driven Development Lifecycle (AI-DLC)](https://prod.d13rzhkk8cj2z0.amplifyapp.com)**.
 
 This template is intended to be updated and improved regularly. Comments and suggestions are welcome.
 
