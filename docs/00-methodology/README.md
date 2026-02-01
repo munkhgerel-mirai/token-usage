@@ -48,6 +48,8 @@ AI-DLC is a development methodology where:
 
 Prompts live in `docs/00-methodology/01-prompts/` and must be followed in order.
 
+The canonical methodology reference is `ai-dlc-paper.md`.
+
 ---
 
 ## Status

@@ -6,7 +6,7 @@ This directory contains prompts that guide the AI-DLC process. Each prompt enfor
 - Step-by-step execution
 - Correct artifact placement
 
-Follow prompts in order:
+Choose the most appropriate prompt for the current situation:
 1. `00_setup_prompt.md`
 2. `01_inception_prompt.md`
 3. `02_units_prompt.md`
