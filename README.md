@@ -1,6 +1,6 @@
 # AI-DLC Project Template
 
-A simple starter repo for the **AI-Driven Development Lifecycle (AI-DLC)**. Clone it, replace the placeholders, and you get a ready-made structure, prompt pack, and the central `AGENT.md` guide to kick off any AI-DLC project. The workflow is approval-gated: agent proposes → humans validate → agent executes -> Humans oversee.
+A simple starter repo for the **AI-Driven Development Lifecycle (AI-DLC)**. 
 
 This template is intended to be updated and improved regularly. Comments and suggestions are welcome.
 
@@ -63,9 +63,3 @@ All artifacts must live in `docs/` with the phase-specific folders.
 ## Placeholder Notice
 
 This template intentionally avoids domain-specific content. Replace all placeholders and examples before real work begins.
-
----
-
-## License
-
-Add your preferred license file for this repository.
