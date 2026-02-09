@@ -12,7 +12,7 @@ Use this checklist immediately after cloning the template.
 
 ## Process Setup
 
-- [ ] Read `AGENT.md` and confirm plan-first workflow
+- [ ] Read `AGENTS.md` and confirm plan-first workflow
 - [ ] Review prompt pack in `docs/00-methodology/01-prompts/`
 - [ ] Create initial plan in `docs/01-inception/99-plans/`
 - [ ] Get approval before executing

@@ -8,7 +8,7 @@ A simple starter repo for the **[AI-Driven Development Lifecycle (AI-DLC)](https
 
 - A ready-made folder structure for all AI-DLC phases
 - Prompts that enforce plan-first and human approval gates
-- `AGENT.md` that ties the workflow together
+- `AGENTS.md` that ties the workflow together
 - Example template documents for each phase
 - Minimal placeholder code and tests you can replace
 
@@ -18,7 +18,7 @@ A simple starter repo for the **[AI-Driven Development Lifecycle (AI-DLC)](https
 
 1. **Clone and rename** this repository.
 2. **Replace placeholders** like `<PROJECT_NAME>` and `<INTENT>`.
-3. **Read** `AGENT.md` and `PROJECT_STATUS.md` to understand how progress is tracked.
+3. **Read** `AGENTS.md` and `PROJECT_STATUS.md` to understand how progress is tracked.
 4. **Start the agent** and let it read the required docs.
 5. **Begin the workflow:** agent proposes → human validates → agent executes → human approves.
 
@@ -28,7 +28,7 @@ A simple starter repo for the **[AI-Driven Development Lifecycle (AI-DLC)](https
 
 ```
 ai_dlc_template/
-├── AGENT.md
+├── AGENTS.md
 ├── PROJECT_STATUS.md
 ├── TEMPLATE_CHECKLIST.md
 ├── ai-dlc-paper.md
