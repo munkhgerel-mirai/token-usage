@@ -1,0 +1,14 @@
+version: 1
+name: ai-dlc-inception
+provider: openai
+description: >-
+  Use when running the AI-DLC Inception / Mob Elaboration ritual to clarify
+  intent and produce traceable intent, user stories, NFRs, and risks.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references:
+  - ../references/nfr_catalog.md

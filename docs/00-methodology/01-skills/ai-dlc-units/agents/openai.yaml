@@ -1,0 +1,13 @@
+version: 1
+name: ai-dlc-units
+provider: openai
+description: >-
+  Use when designing traceable AI-DLC Unit boundaries and Bolts from approved
+  Inception artifacts for independently buildable, loosely coupled work.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references: []

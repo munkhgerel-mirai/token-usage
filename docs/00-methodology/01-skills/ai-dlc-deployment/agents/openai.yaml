@@ -1,0 +1,13 @@
+version: 1
+name: ai-dlc-deployment
+provider: openai
+description: >-
+  Use when creating deployment units, environment strategy, release
+  verification, rollback plans, and deployment readiness artifacts.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references: []

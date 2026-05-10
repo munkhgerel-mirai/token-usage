@@ -1,0 +1,14 @@
+version: 1
+name: ai-dlc-domain-design
+provider: openai
+description: >-
+  Use when creating technology-agnostic Domain-Driven Design models for
+  approved AI-DLC Units with traceability to user stories, NFRs, and risks.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references:
+  - ../references/ddd_reference.md

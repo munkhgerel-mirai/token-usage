@@ -1,0 +1,14 @@
+version: 1
+name: ai-dlc-brownfield-discovery
+provider: openai
+description: >-
+  Use when inspecting an existing or brownfield codebase before AI-DLC
+  Inception, Domain Design, Logical Design, or Code Generation to produce a
+  traceable discovery report.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references: []

@@ -1,0 +1,13 @@
+version: 1
+name: ai-dlc-clone-readiness
+provider: openai
+description: >-
+  Use immediately after cloning the AI-DLC template to prepare a clean project
+  baseline and hand off to setup validation with explicit human approval.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references: []

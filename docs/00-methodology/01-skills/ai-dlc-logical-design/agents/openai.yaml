@@ -1,0 +1,14 @@
+version: 1
+name: ai-dlc-logical-design
+provider: openai
+description: >-
+  Use when extending approved domain designs into logical designs that address
+  NFRs, risks, integration boundaries, failure modes, and architecture
+  decisions.
+instructions:
+  primary: ../SKILL.md
+  authority: ../../../../../AGENTS.md
+runtime:
+  model: inherit
+  reasoning_effort: inherit
+references: []
