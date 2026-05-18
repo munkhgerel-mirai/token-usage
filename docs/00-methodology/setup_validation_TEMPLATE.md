@@ -15,15 +15,6 @@
 - **Project Identity Placeholders Remaining In Active Non-Template Artifacts:** <Yes / No>
 - **Reusable Template Placeholders Preserved:** <Yes / No>
 
-## Clone Readiness
-
-- **Clone Readiness Skill Run:** <Yes / No / Not applicable>
-- **Clone Readiness Plan:** <docs/02-construction/02-design-plan/clone_readiness_plan.md / Not created / Not applicable>
-- **Template-Maintenance Artifacts:** <Kept / Archived / Reset / Deleted after approval / Deferred>
-- **Session Log Baseline:** <Reset / Archived old logs / Kept existing logs / Deferred>
-- **Cleanup Approval Recorded:** <Yes / No / Not applicable>
-- **Cleanup Notes:** <NOTES>
-
 ## Required Root Artifacts
 
 | Artifact | Status | Notes |
@@ -62,7 +53,6 @@
 
 | Skill | `SKILL.md` Status | `agents/openai.yaml` Status | Notes |
 |-------|-------------------|-------------------------------|-------|
-| `ai-dlc-clone-readiness` | <Present / Missing> | <Present / Missing> | <NOTES> |
 | `ai-dlc-setup` | <Present / Missing> | <Present / Missing> | <NOTES> |
 | `ai-dlc-inception` | <Present / Missing> | <Present / Missing> | <NOTES> |
 | `ai-dlc-units` | <Present / Missing> | <Present / Missing> | <NOTES> |
@@ -76,7 +66,7 @@
 
 ## Template File Validation
 
-Validate expected active reusable templates. Archive files and legacy prompt files are historical and should not be used to satisfy active template validation.
+Validate expected active reusable templates. Legacy prompt files are historical and should not be used to satisfy active template validation.
 
 | Template | Status | Notes |
 |----------|--------|-------|
@@ -115,15 +105,15 @@ Classify findings as:
 - `Reusable template placeholder` - an intentional placeholder in a reusable `*_TEMPLATE.md` file.
 - `Skill/example placeholder` - an intentional placeholder in skill instructions, prompts, examples, or copy/paste guidance.
 - `Historical approved plan record` - a placeholder or obsolete assumption preserved inside a previously approved plan or completed execution record.
-- `Archive/history placeholder` - a placeholder preserved in archived history, legacy prompts, or other non-active historical material.
+- `Legacy/reference placeholder` - a placeholder preserved in legacy prompts or other non-active reference material.
 
-Historical approved plan records and archive/history placeholders are not blockers by default. If a prior approved plan needs correction, create an explicitly approved addendum or follow-up plan instead of rewriting the original record.
+Historical approved plan records and legacy/reference placeholders are not blockers by default. If a prior approved plan needs correction, create an explicitly approved addendum or follow-up plan instead of rewriting the original record.
 
-Reusable `*_TEMPLATE.md` files, `docs/00-methodology/archive/`, and `docs/00-methodology/01-skills/legacy-prompts/` may intentionally retain placeholders.
+Reusable `*_TEMPLATE.md` files and `docs/00-methodology/01-skills/legacy-prompts/` may intentionally retain placeholders.
 
 | Finding | Classification | Blocker? | Replace / Defer / Preserve | Notes |
 |---------|----------------|----------|----------------------------|-------|
-| <PLACEHOLDER_OR_FILE> | <Active project identity issue / Reusable template placeholder / Skill/example placeholder / Historical approved plan record / Archive/history placeholder> | <Yes / No> | <Replace / Defer / Preserve> | <NOTES> |
+| <PLACEHOLDER_OR_FILE> | <Active project identity issue / Reusable template placeholder / Skill/example placeholder / Historical approved plan record / Legacy/reference placeholder> | <Yes / No> | <Replace / Defer / Preserve> | <NOTES> |
 
 | Placeholder | Replace / Defer | Notes |
 |-------------|-----------------|-------|

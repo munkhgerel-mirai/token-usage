@@ -18,10 +18,9 @@ A simple starter repo for the **[AI-Driven Development Lifecycle (AI-DLC)](https
 
 1. **Clone and rename** this repository.
 2. **Read** `AGENTS.md` and `PROJECT_STATUS.md` to understand how progress is tracked.
-3. **Start the agent** and run `ai-dlc-clone-readiness` before normal setup.
-4. **Approve** `docs/02-construction/02-design-plan/clone_readiness_plan.md`; let the agent replace project identity placeholders and clean clone-specific history only as approved.
-5. **Run** `ai-dlc-setup` to validate structure, templates, placeholders, and git readiness.
-6. **Begin the workflow:** agent proposes a checkbox plan -> human approves -> agent executes one checkbox at a time -> human validates outputs.
+3. **Start the agent** and run `ai-dlc-setup` to validate structure, templates, placeholders, and git readiness.
+4. **Approve** `docs/02-construction/02-design-plan/setup_plan.md`; let the agent replace project identity placeholders only as approved.
+5. **Begin the workflow:** agent proposes a checkbox plan -> human approves -> agent executes one checkbox at a time -> human validates outputs.
 
 ---
 
@@ -50,8 +49,7 @@ ai_dlc_template/
 
 ## How to Use AI-DLC Here
 
-- **Phase 0 (Clone Readiness):** Use the clone-readiness skill immediately after cloning for a real project.
-- **Phase 0 (Setup):** Use the setup skill to validate structure and tooling after clone-specific cleanup.
+- **Phase 0 (Setup):** Use the setup skill to validate structure and tooling.
 - **Phase 1 (Inception):** Clarify intent, write user stories, NFRs, risks, units, and bolts.
 - **Phase 2 (Construction):** Produce architecture, domain design, logical design, and code.
 - **Phase 3 (Operations):** Define deployment, observability, and runbooks.

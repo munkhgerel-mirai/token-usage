@@ -19,7 +19,7 @@ Use this skill to initialize, repair, or audit an AI-DLC project structure.
 
 1. Confirm setup mode: `initialize`, `repair`, or `audit`.
 2. Confirm project name, draft intent, and unresolved placeholders.
-3. Create a checkbox setup or template-maintenance plan in `docs/02-construction/02-design-plan/setup_plan.md`.
+3. Create a checkbox setup plan in `docs/02-construction/02-design-plan/setup_plan.md`.
 4. Request explicit human approval before execution.
 5. Validate required root artifacts:
 
@@ -52,7 +52,7 @@ Use this skill to initialize, repair, or audit an AI-DLC project structure.
   - `02-observability/`
 
 7. Validate the skill pack and confirm expected skills and `agents/openai.yaml` files exist.
-8. Validate expected active reusable `_TEMPLATE.md` files. Archive files and legacy prompt files are historical and should not satisfy active template validation.
+8. Validate expected active reusable `_TEMPLATE.md` files. Legacy prompt files are historical and should not satisfy active template validation.
 9. Audit unresolved placeholders such as `<PROJECT_NAME>`, `<INTENT>`, `<UNIT_NAME>`, and `<DOMAIN_ENTITY>`; document whether to replace or defer them.
 10. Check git readiness with `git status` and `git log --oneline -10` when available. If the directory is not a git repository, document it as a setup note or blocker.
 11. Create or update `docs/00-methodology/setup_validation.md` using `docs/00-methodology/setup_validation_TEMPLATE.md` when starting from the template.

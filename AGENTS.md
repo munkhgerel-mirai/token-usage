@@ -40,7 +40,7 @@ This file defines how AI agents and humans collaborate on this project using the
 ## Where Plans Live
 
 - Inception: `docs/01-inception/99-plans/`
-- Construction, setup, and template-maintenance: `docs/02-construction/02-design-plan/`
+- Construction and setup: `docs/02-construction/02-design-plan/`
 - Operations: `docs/03-operations/01-deployment/` or `docs/03-operations/02-observability/`
 
 ---
@@ -56,7 +56,7 @@ This file defines how AI agents and humans collaborate on this project using the
 
 These steps are mandatory and should be performed automatically at the start of every session.
 
-If no working session log exists in `session-logs/`, document that in the new plan or session log and continue. Archived logs may be consulted only as recent or historical context; do not treat archived logs as active workflow guidance unless a human explicitly asks for archive review.
+If no working session log exists in `session-logs/`, document that in the new plan or session log and continue.
 
 Always choose the most appropriate skill from `docs/00-methodology/01-skills/` for the current situation; do not invent a new workflow unless a skill is missing.
 

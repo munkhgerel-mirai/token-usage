@@ -200,11 +200,10 @@ This template uses the active skill pack and repository layout instead of the le
 
 Use the current AI-DLC skills in `docs/00-methodology/01-skills/`:
 
-1. Run `ai-dlc-clone-readiness` immediately after cloning this template for a real project.
-2. Run `ai-dlc-setup` to validate structure, templates, placeholders, and git readiness.
-3. Use `docs/00-methodology/skill_to_artifact_map.md` to choose the next skill.
-4. Store lifecycle documentation and AI-DLC artifacts under `docs/`.
-5. Store implementation code and tests in approved runtime and test folders such as `src/` and `tests/`.
-6. Always create a checkbox plan, request human approval, execute one checkbox at a time, and record the session log.
+1. Run `ai-dlc-setup` after cloning this template for a real project.
+2. Use `docs/00-methodology/skill_to_artifact_map.md` to choose the next skill.
+3. Store lifecycle documentation and AI-DLC artifacts under `docs/`.
+4. Store implementation code and tests in approved runtime and test folders such as `src/` and `tests/`.
+5. Always create a checkbox plan, request human approval, execute one checkbox at a time, and record the session log.
 
 Historical prompt examples, when needed for methodology comparison, belong under `docs/00-methodology/01-skills/legacy-prompts/` and must not override the active template paths.

@@ -18,7 +18,6 @@ Use this reference to choose the right skill and understand which artifacts it s
 
 | Skill | Use When | Required Inputs | Plan Artifact | Main Outputs | Templates | Next Step |
 |-------|----------|-----------------|---------------|--------------|-----------|-----------|
-| `ai-dlc-clone-readiness` | Preparing a freshly cloned AI-DLC template for real project development | Project name, draft intent, clone cleanup preferences, existing template-maintenance artifacts | `docs/02-construction/02-design-plan/clone_readiness_plan.md` | Cleaned or archived clone artifacts, updated project identity files, `docs/00-methodology/setup_validation.md`, updated `PROJECT_STATUS.md`, session log | `docs/00-methodology/setup_validation_TEMPLATE.md` | Setup |
 | `ai-dlc-setup` | Initializing, repairing, or auditing template readiness | Project name, draft intent, setup mode, existing repo/template state | `docs/02-construction/02-design-plan/setup_plan.md` | `docs/00-methodology/setup_validation.md`, updated `PROJECT_STATUS.md`, session log | `docs/00-methodology/setup_validation_TEMPLATE.md` | Inception or Brownfield Discovery |
 | `ai-dlc-inception` | Clarifying intent and producing initial requirements artifacts | Project goal, stakeholders, constraints, source docs | `docs/01-inception/99-plans/inception_plan.md` | `intent_clarification.md`, `all_user_stories.md`, `nfrs.md`, `risk_register.md` | Inception templates under `docs/01-inception/` | Units |
 | `ai-dlc-units` | Grouping approved stories into Units and Bolts | Approved intent, user stories, NFRs, risks, open questions | `docs/01-inception/99-plans/units_and_bolts_plan.md` | `docs/01-inception/05-units/units_composition.md`, `docs/01-inception/06-bolts/bolts_plan.md` | `units_composition_TEMPLATE.md`, `bolts_plan_TEMPLATE.md` | Domain Design |
@@ -32,7 +31,6 @@ Use this reference to choose the right skill and understand which artifacts it s
 
 ## Choosing The Next Skill
 
-- Use `ai-dlc-clone-readiness` immediately after cloning this template for a real project, before normal setup validation or Inception.
 - Use `ai-dlc-setup` when folder structure, root artifacts, placeholders, or git readiness are unclear.
 - Use `ai-dlc-brownfield-discovery` before changing an existing codebase whose structure or behavior is not yet understood.
 - Use `ai-dlc-inception` when the product intent, users, outcomes, NFRs, or risks are unclear.

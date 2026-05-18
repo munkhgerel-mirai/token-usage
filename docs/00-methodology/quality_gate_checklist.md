@@ -18,16 +18,6 @@ Every artifact should satisfy these gates:
 - [ ] Previously approved plans were not semantically rewritten by later workflows.
 - [ ] Any correction to a completed plan was recorded as an addendum or follow-up plan.
 
-## Clone Readiness
-
-- [ ] Clone-readiness cleanup has been run, explicitly deferred, or marked not applicable.
-- [ ] Project name and draft intent replacement decisions are recorded.
-- [ ] Template-maintenance artifacts are classified as keep, replace, archive, reset, delete after approval, or defer.
-- [ ] No file or folder was deleted without explicit path-level human approval.
-- [ ] Reusable `*_TEMPLATE.md` files and active methodology references are preserved unless explicitly approved otherwise.
-- [ ] Session log baseline decision is documented.
-- [ ] Next step is stated: Setup, Inception, or additional clone cleanup.
-
 ## Setup Validation
 
 - [ ] Project name, draft intent status, and setup mode are recorded.
@@ -35,7 +25,7 @@ Every artifact should satisfy these gates:
 - [ ] Required `docs/` phase folders and subfolders are present or gaps are documented.
 - [ ] Expected skill files are present or gaps are documented.
 - [ ] Expected active `_TEMPLATE.md` files are present or gaps are documented.
-- [ ] Placeholder audit distinguishes active project identity issues, reusable template placeholders, skill/example placeholders, historical approved plan records, and archive/history placeholders.
+- [ ] Placeholder audit distinguishes active project identity issues, reusable template placeholders, skill/example placeholders, historical approved plan records, and legacy/reference placeholders.
 - [ ] Historical approved plan records are not treated as blockers unless an explicitly approved addendum or follow-up plan is needed.
 - [ ] Git readiness is checked or documented as unavailable.
 - [ ] Blockers and open questions have owners.

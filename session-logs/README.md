@@ -13,4 +13,4 @@ Each log should include:
 - Decisions made
 - Next steps
 
-If this folder has no prior working session log, record "no prior active session log" in the next plan or session log and continue. Archived logs are historical context only unless a human explicitly asks to review archive history.
+If this folder has no prior working session log, record "no prior active session log" in the next plan or session log and continue.
