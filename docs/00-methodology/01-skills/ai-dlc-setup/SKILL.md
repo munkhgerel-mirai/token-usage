@@ -51,7 +51,7 @@ Use this skill to initialize, repair, or audit an AI-DLC project structure.
   - `01-deployment/`
   - `02-observability/`
 
-7. Validate the skill pack and confirm expected skills and `agents/openai.yaml` files exist.
+7. Validate the skill pack and confirm expected skill files exist.
 8. Validate expected active reusable `_TEMPLATE.md` files. Legacy prompt files are historical and should not satisfy active template validation.
 9. Audit unresolved placeholders such as `<PROJECT_NAME>`, `<INTENT>`, `<UNIT_NAME>`, and `<DOMAIN_ENTITY>`; document whether to replace or defer them.
 10. Check git readiness with `git status` and `git log --oneline -10` when available. If the directory is not a git repository, document it as a setup note or blocker.
@@ -68,7 +68,7 @@ The setup validation report should include:
 - Project name and draft intent status
 - Required folders present or missing
 - Required root artifacts present or missing
-- Skill pack files and `agents/openai.yaml` files present or missing
+- Skill pack files present or missing
 - Expected active template files present or missing
 - Session logging rule status
 - Placeholders found and replacement/defer decisions
@@ -87,7 +87,7 @@ The setup validation report should include:
 
 - Required folders exist or missing items are documented.
 - Required root artifacts exist or gaps are documented.
-- Expected skill files and `agents/openai.yaml` files exist.
+- Expected skill files exist.
 - Expected active template files exist or gaps are documented.
 - `PROJECT_STATUS.md` reflects the current setup state.
 - Placeholder audit is complete.

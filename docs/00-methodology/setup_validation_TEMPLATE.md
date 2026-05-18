@@ -51,18 +51,18 @@
 
 ## Skill Pack Validation
 
-| Skill | `SKILL.md` Status | `agents/openai.yaml` Status | Notes |
-|-------|-------------------|-------------------------------|-------|
-| `ai-dlc-setup` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-inception` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-units` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-domain-design` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-logical-design` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-code-generation` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-deployment` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-operations-observability` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-brownfield-discovery` | <Present / Missing> | <Present / Missing> | <NOTES> |
-| `ai-dlc-technology-decision` | <Present / Missing> | <Present / Missing> | <NOTES> |
+| Skill | `SKILL.md` Status | Notes |
+|-------|-------------------|-------|
+| `ai-dlc-setup` | <Present / Missing> | <NOTES> |
+| `ai-dlc-inception` | <Present / Missing> | <NOTES> |
+| `ai-dlc-units` | <Present / Missing> | <NOTES> |
+| `ai-dlc-domain-design` | <Present / Missing> | <NOTES> |
+| `ai-dlc-logical-design` | <Present / Missing> | <NOTES> |
+| `ai-dlc-code-generation` | <Present / Missing> | <NOTES> |
+| `ai-dlc-deployment` | <Present / Missing> | <NOTES> |
+| `ai-dlc-operations-observability` | <Present / Missing> | <NOTES> |
+| `ai-dlc-brownfield-discovery` | <Present / Missing> | <NOTES> |
+| `ai-dlc-technology-decision` | <Present / Missing> | <NOTES> |
 
 ## Template File Validation
 

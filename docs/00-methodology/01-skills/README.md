@@ -20,6 +20,4 @@ Choose the most appropriate skill for the current situation. Folder names use th
 9. `ai-dlc-brownfield-discovery/SKILL.md`
 10. `ai-dlc-technology-decision/SKILL.md`
 
-Each active skill includes `agents/openai.yaml`.
-
 Log skill usage in the current session log under `session-logs/` using a `Skills Used` section.
