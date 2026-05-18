@@ -194,7 +194,7 @@ b.     BV embedding AI-DLC in the new Developer Experience Tooling — our c
 
 # APPENDIX A
 
-This template uses the active skill pack and repository layout instead of the legacy prompt examples that previously appeared in this appendix.
+This template uses the active skill pack and repository layout.
 
 ## Current Template Workflow
 
@@ -205,5 +205,3 @@ Use the current AI-DLC skills in `docs/00-methodology/01-skills/`:
 3. Store lifecycle documentation and AI-DLC artifacts under `docs/`.
 4. Store implementation code and tests in approved runtime and test folders such as `src/` and `tests/`.
 5. Always create a checkbox plan, request human approval, execute one checkbox at a time, and record the session log.
-
-Historical prompt examples, when needed for methodology comparison, belong under `docs/00-methodology/01-skills/legacy-prompts/` and must not override the active template paths.

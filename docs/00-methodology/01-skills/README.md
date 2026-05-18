@@ -23,5 +23,3 @@ Choose the most appropriate skill for the current situation. Folder names use th
 Each active skill includes `agents/openai.yaml`.
 
 Log skill usage in the current session log under `session-logs/` using a `Skills Used` section.
-
-Historical prompt artifacts are preserved in `legacy-prompts/`.

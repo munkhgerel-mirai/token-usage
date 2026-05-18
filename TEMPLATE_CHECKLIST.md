@@ -7,7 +7,7 @@ Use this checklist immediately after cloning the template.
 ## Project Identity
 
 - [ ] Replace `<PROJECT_NAME>` and `<INTENT>` in project identity files and generated project artifacts
-- [ ] Leave reusable `*_TEMPLATE.md` and `docs/00-methodology/01-skills/legacy-prompts/` placeholders intact
+- [ ] Leave reusable `*_TEMPLATE.md` placeholders intact
 - [ ] Set repository name and default branch
 
 ## Process Setup

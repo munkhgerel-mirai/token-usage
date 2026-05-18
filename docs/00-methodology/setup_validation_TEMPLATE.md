@@ -66,7 +66,7 @@
 
 ## Template File Validation
 
-Validate expected active reusable templates. Legacy prompt files are historical and should not be used to satisfy active template validation.
+Validate expected active reusable templates.
 
 | Template | Status | Notes |
 |----------|--------|-------|
@@ -105,15 +105,14 @@ Classify findings as:
 - `Reusable template placeholder` - an intentional placeholder in a reusable `*_TEMPLATE.md` file.
 - `Skill/example placeholder` - an intentional placeholder in skill instructions, prompts, examples, or copy/paste guidance.
 - `Historical approved plan record` - a placeholder or obsolete assumption preserved inside a previously approved plan or completed execution record.
-- `Legacy/reference placeholder` - a placeholder preserved in legacy prompts or other non-active reference material.
 
-Historical approved plan records and legacy/reference placeholders are not blockers by default. If a prior approved plan needs correction, create an explicitly approved addendum or follow-up plan instead of rewriting the original record.
+Historical approved plan records are not blockers by default. If a prior approved plan needs correction, create an explicitly approved addendum or follow-up plan instead of rewriting the original record.
 
-Reusable `*_TEMPLATE.md` files and `docs/00-methodology/01-skills/legacy-prompts/` may intentionally retain placeholders.
+Reusable `*_TEMPLATE.md` files may intentionally retain placeholders.
 
 | Finding | Classification | Blocker? | Replace / Defer / Preserve | Notes |
 |---------|----------------|----------|----------------------------|-------|
-| <PLACEHOLDER_OR_FILE> | <Active project identity issue / Reusable template placeholder / Skill/example placeholder / Historical approved plan record / Legacy/reference placeholder> | <Yes / No> | <Replace / Defer / Preserve> | <NOTES> |
+| <PLACEHOLDER_OR_FILE> | <Active project identity issue / Reusable template placeholder / Skill/example placeholder / Historical approved plan record> | <Yes / No> | <Replace / Defer / Preserve> | <NOTES> |
 
 | Placeholder | Replace / Defer | Notes |
 |-------------|-----------------|-------|
