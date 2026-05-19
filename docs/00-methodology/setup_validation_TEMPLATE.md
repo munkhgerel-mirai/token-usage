@@ -27,6 +27,26 @@
 | `src/` | <Present / Missing> | <NOTES> |
 | `tests/` | <Present / Missing> | <NOTES> |
 
+## Managed Template Metadata
+
+| Artifact | Status | Notes |
+|----------|--------|-------|
+| `.ai-dlc-template.yml` | <Present / Missing / Not applicable> | <NOTES> |
+| `.copier-answers.yml` | <Present / Missing / Not applicable> | <NOTES> |
+| `docs/00-methodology/template_ownership.md` | <Present / Missing> | <NOTES> |
+| `docs/00-methodology/template_upgrade_guide.md` | <Present / Missing> | <NOTES> |
+| `docs/00-methodology/gitignore_recommendations.md` | <Present / Missing> | <NOTES> |
+
+## Ownership Policy Validation
+
+| File / Area | Ownership | Upgrade Behavior | Notes |
+|-------------|-----------|------------------|-------|
+| `README.md` | Project-owned | Preserve / do not overwrite | <NOTES> |
+| `.gitignore` | Project-owned | Preserve / report recommendations only | <NOTES> |
+| `AGENTS.md` | Manual-merge | Human review required | <NOTES> |
+| `PROJECT_STATUS.md` | Project-owned | Preserve / do not overwrite | <NOTES> |
+| `src/**` and `tests/**` | Project-owned | Preserve / do not overwrite | <NOTES> |
+
 ## Required Folders
 
 | Folder | Status | Notes |

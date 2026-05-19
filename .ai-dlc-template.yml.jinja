@@ -1,0 +1,23 @@
+template:
+  name: "ai-dlc-template"
+  source: "{{ template_source }}"
+  applied_version: "{{ template_version }}"
+  applied_commit: "{{ template_commit }}"
+  sync_tool: "copier"
+  ownership_policy_version: "v0.2.0"
+  ownership_policy: "docs/00-methodology/template_ownership.md"
+project:
+  name: "{{ project_name }}"
+  intent: "{{ project_intent }}"
+sync_rules:
+  preserve:
+    - "README.md"
+    - ".gitignore"
+    - "PROJECT_STATUS.md"
+    - "session-logs/**"
+    - "src/**"
+    - "tests/**"
+  manual_merge:
+    - "AGENTS.md"
+  gitignore_recommendations: "docs/00-methodology/gitignore_recommendations.md"
+

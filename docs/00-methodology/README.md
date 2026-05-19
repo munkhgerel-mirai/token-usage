@@ -54,6 +54,9 @@ The canonical methodology reference is `ai-dlc-paper.md`.
 
 - `skill_to_artifact_map.md` - Maps each AI-DLC skill to inputs, plans, outputs, templates, approval gates, and next steps.
 - `quality_gate_checklist.md` - Review checklist for approving AI-DLC artifacts before moving to the next phase.
+- `template_ownership.md` - Defines template-owned, project-owned, and manual-merge files for managed upgrades.
+- `template_upgrade_guide.md` - Explains project-1 upgrades and project-2 brownfield adoption.
+- `gitignore_recommendations.md` - Reusable ignore guidance that does not overwrite project `.gitignore` files.
 - `01-skills/ai-dlc-inception/references/nfr_catalog.md` - Examples and questions for writing measurable non-functional requirements.
 - `01-skills/ai-dlc-domain-design/references/ddd_reference.md` - Domain-Driven Design reference for technology-agnostic Domain Design.
 
