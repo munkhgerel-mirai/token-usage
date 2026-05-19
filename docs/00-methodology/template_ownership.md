@@ -44,8 +44,8 @@ Manual-merge files combine reusable governance with project-specific operating r
 
 - Block automatic changes to project-owned files during template upgrades.
 - Allow template upgrades to update `session-logs/README.md`.
-- Preserve downstream `README.md` during project-1 upgrades and project-2 brownfield adoption.
-- Preserve downstream `.gitignore` during project-1 upgrades and project-2 brownfield adoption.
+- Preserve downstream `README.md` during Template-Adopted Project upgrades and Newly Adopting Project brownfield adoption.
+- Preserve downstream `.gitignore` during Template-Adopted Project upgrades and Newly Adopting Project brownfield adoption.
 - Report `AGENTS.md` as manual-merge whenever it changes.
 - Produce `.gitignore` recommendations as a report, not as an automatic root `.gitignore` edit.
 - Require explicit human approval before any project-owned file is changed.

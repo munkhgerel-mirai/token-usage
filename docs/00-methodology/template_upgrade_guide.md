@@ -5,9 +5,9 @@
 
 ## Core Rule
 
-Template upgrades may update reusable AI-DLC methodology assets, including `session-logs/README.md`, but they must not overwrite project-owned files. In particular, root `README.md` and `.gitignore` are preserved during both project-1 upgrades and project-2 brownfield adoption.
+Template upgrades may update reusable AI-DLC methodology assets, including `session-logs/README.md`, but they must not overwrite project-owned files. In particular, root `README.md` and `.gitignore` are preserved during both Template-Adopted Project upgrades and Newly Adopting Project brownfield adoption.
 
-## Project-1 Upgrade Flow
+## Template-Adopted Project Upgrade Flow
 
 Use this flow when a project already adopted an earlier AI-DLC template version.
 
@@ -28,7 +28,7 @@ python tools/ai_dlc_template_sync.py update --vcs-ref v0.2.0
 6. Run `ai-dlc-setup` in audit mode.
 7. Commit the upgrade as a single template-governance change.
 
-## Project-2 Brownfield Adoption Flow
+## Newly Adopting Project Brownfield Adoption Flow
 
 Use this flow when an existing project never used the AI-DLC template.
 

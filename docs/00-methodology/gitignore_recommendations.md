@@ -39,7 +39,6 @@ Thumbs.db
 
 ## Upgrade Handling
 
-During project-1 upgrades, the sync wrapper compares the recommendations above with the current project `.gitignore` and writes a recommendation report. It must not edit `.gitignore` automatically.
+During Template-Adopted Project upgrades, the sync wrapper compares the recommendations above with the current project `.gitignore` and writes a recommendation report. It must not edit `.gitignore` automatically.
 
-During project-2 brownfield adoption, the existing `.gitignore` is preserved. If no `.gitignore` exists, a starter file may be created only as an approved setup action.
-
+During Newly Adopting Project brownfield adoption, the existing `.gitignore` is preserved. If no `.gitignore` exists, a starter file may be created only as an approved setup action.
