@@ -19,6 +19,7 @@ Template-owned files are reusable method, governance, and template assets. Templ
 - `.ai-dlc-template.yml`
 - `.copier-answers.yml`
 - `.gitignore.jinja`
+- `session-logs/README.md`
 - `tools/ai_dlc_template_sync.py`
 
 ### Project-Owned
@@ -28,7 +29,7 @@ Project-owned files are specific to a downstream project. Template upgrades and 
 - `README.md`
 - `.gitignore`
 - `PROJECT_STATUS.md`
-- `session-logs/**`
+- Session log entries under `session-logs/**`, except `session-logs/README.md`
 - Approved plans and generated lifecycle artifacts that do not end in `_TEMPLATE.md`
 - Real implementation code under `src/**`
 - Real test code under `tests/**`
@@ -42,6 +43,7 @@ Manual-merge files combine reusable governance with project-specific operating r
 ## Required Sync Behavior
 
 - Block automatic changes to project-owned files during template upgrades.
+- Allow template upgrades to update `session-logs/README.md`.
 - Preserve downstream `README.md` during project-1 upgrades and project-2 brownfield adoption.
 - Preserve downstream `.gitignore` during project-1 upgrades and project-2 brownfield adoption.
 - Report `AGENTS.md` as manual-merge whenever it changes.
@@ -51,4 +53,3 @@ Manual-merge files combine reusable governance with project-specific operating r
 ## Brownfield Adoption Rule
 
 For an existing project that never used the template, add the AI-DLC governance layer first and do not overwrite existing project identity, source code, tests, or ignore rules. After adoption, run `ai-dlc-setup` and, if code already exists, `ai-dlc-brownfield-discovery`.
-

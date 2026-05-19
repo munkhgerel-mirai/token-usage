@@ -42,6 +42,7 @@ TEMPLATE_OWNED_EXACT = {
     "TEMPLATE_CHECKLIST.md",
     "ai-dlc-paper.md",
     "copier.yml",
+    "session-logs/README.md",
     "tools/ai_dlc_template_sync.py",
 }
 
@@ -120,12 +121,12 @@ def classify_path(path: str | Path) -> Ownership:
 
     if normalized in MANUAL_MERGE_EXACT:
         return Ownership.MANUAL
+    if normalized in TEMPLATE_OWNED_EXACT:
+        return Ownership.TEMPLATE
     if normalized in PROJECT_OWNED_EXACT:
         return Ownership.PROJECT
     if normalized.startswith(PROJECT_OWNED_PREFIXES):
         return Ownership.PROJECT
-    if normalized in TEMPLATE_OWNED_EXACT:
-        return Ownership.TEMPLATE
     if normalized.startswith("docs/00-methodology/"):
         return Ownership.TEMPLATE
     if normalized.startswith("docs/") and normalized.endswith("_TEMPLATE.md"):
@@ -299,4 +300,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

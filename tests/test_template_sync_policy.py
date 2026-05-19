@@ -27,6 +27,7 @@ def test_template_owned_files_are_allowed():
     assert classify_path("ai-dlc-paper.md") == Ownership.TEMPLATE
     assert classify_path("copier.yml") == Ownership.TEMPLATE
     assert classify_path(".ai-dlc-template.yml") == Ownership.TEMPLATE
+    assert classify_path("session-logs/README.md") == Ownership.TEMPLATE
     assert classify_path("tools/ai_dlc_template_sync.py") == Ownership.TEMPLATE
 
 
@@ -40,16 +41,23 @@ def test_policy_report_flags_project_owned_and_manual_merge_changes():
             "README.md",
             ".gitignore",
             "AGENTS.md",
+            "session-logs/README.md",
+            "session-logs/20260520_1200_codex.md",
             "docs/00-methodology/template_upgrade_guide.md",
         ]
     )
 
     rendered = report.render()
 
-    assert [item.path for item in report.project_owned] == [".gitignore", "README.md"]
+    assert [item.path for item in report.project_owned] == [
+        ".gitignore",
+        "README.md",
+        "session-logs/20260520_1200_codex.md",
+    ]
     assert [item.path for item in report.manual_merge] == ["AGENTS.md"]
     assert "ERROR: project-owned files changed" in rendered
     assert "manual-merge files changed" in rendered
+    assert "session-logs/README.md" not in [item.path for item in report.project_owned]
 
 
 def test_missing_gitignore_entries_returns_only_absent_recommendations():
@@ -92,4 +100,3 @@ def test_write_gitignore_report_lists_recommendations_without_editing_gitignore(
     report_text = output.read_text(encoding="utf-8")
     assert "Recommended additions" in report_text
     assert ".omx/tmp/" in report_text
-

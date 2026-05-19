@@ -14,19 +14,20 @@ _exclude:
   - ".omx/tmp"
   - "comment.md"
   - "docs/02-construction/02-design-plan/template_governance_plan.md"
+  - "docs/02-construction/02-design-plan/session_logs_readme_ownership_plan.md"
+  - "session-logs/*.md"
+  - "!session-logs/README.md"
   - "tests/test_template_sync_policy.py"
   - "{% if _copier_operation == 'update' %}README.md{% endif %}"
   - "{% if _copier_operation == 'update' %}.gitignore{% endif %}"
   - "{% if _copier_operation == 'update' %}.gitignore.jinja{% endif %}"
   - "{% if _copier_operation == 'update' %}PROJECT_STATUS.md{% endif %}"
-  - "{% if _copier_operation == 'update' %}session-logs/**{% endif %}"
   - "{% if _copier_operation == 'update' %}src/**{% endif %}"
   - "{% if _copier_operation == 'update' %}tests/**{% endif %}"
 _skip_if_exists:
   - "README.md"
   - ".gitignore"
   - "PROJECT_STATUS.md"
-  - "session-logs/**"
   - "src/**"
   - "tests/**"
 _message_after_copy: |
@@ -60,4 +61,3 @@ template_commit:
   type: str
   default: "unknown"
   help: "Template commit applied to this project, when known."
-

@@ -14,10 +14,12 @@ sync_rules:
     - "README.md"
     - ".gitignore"
     - "PROJECT_STATUS.md"
-    - "session-logs/**"
+    - "session-logs/*.md"
+    - "!session-logs/README.md"
     - "src/**"
     - "tests/**"
+  template_owned:
+    - "session-logs/README.md"
   manual_merge:
     - "AGENTS.md"
   gitignore_recommendations: "docs/00-methodology/gitignore_recommendations.md"
-

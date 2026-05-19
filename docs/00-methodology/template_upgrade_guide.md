@@ -5,7 +5,7 @@
 
 ## Core Rule
 
-Template upgrades may update reusable AI-DLC methodology assets, but they must not overwrite project-owned files. In particular, `README.md` and `.gitignore` are preserved during both project-1 upgrades and project-2 brownfield adoption.
+Template upgrades may update reusable AI-DLC methodology assets, including `session-logs/README.md`, but they must not overwrite project-owned files. In particular, root `README.md` and `.gitignore` are preserved during both project-1 upgrades and project-2 brownfield adoption.
 
 ## Project-1 Upgrade Flow
 
@@ -46,7 +46,8 @@ Use this flow when an existing project never used the AI-DLC template.
 
 ## Conflict Handling
 
-- Keep project-owned content when conflicts involve `README.md`, `.gitignore`, `PROJECT_STATUS.md`, `src/**`, `tests/**`, generated lifecycle artifacts, or session logs.
+- Keep project-owned content when conflicts involve root `README.md`, `.gitignore`, `PROJECT_STATUS.md`, `src/**`, `tests/**`, generated lifecycle artifacts, or real session log entries.
+- Treat `session-logs/README.md` as template-owned.
 - For `AGENTS.md`, merge reusable AI-DLC governance with existing project rules and keep deeper or more specific project instructions.
 - For template-owned files, prefer the new template version unless a project-specific approved addendum says otherwise.
 
@@ -57,4 +58,3 @@ Use this flow when an existing project never used the AI-DLC template.
 3. Tag the baseline release, for example `v0.1.0`.
 4. Commit governance updates.
 5. Tag the governance release, for example `v0.2.0`.
-
