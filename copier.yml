@@ -48,7 +48,7 @@ template_source:
 
 template_version:
   type: str
-  default: "v0.2.0"
+  default: "v0.2.1"
   help: "AI-DLC template version applied to this project."
 
 template_commit:

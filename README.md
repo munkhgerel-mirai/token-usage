@@ -38,11 +38,11 @@ Template upgrades may update reusable AI-DLC methodology assets, including `sess
 Use this flow when a project already adopted an earlier AI-DLC template version.
 
 1. Confirm the project has `.ai-dlc-template.yml` and `.copier-answers.yml`, and that `.copier-answers.yml` contains Copier's `_src_path` value.
-2. Create an upgrade branch, for example `upgrade/ai-dlc-template-v0.2.0`.
+2. Create an upgrade branch, for example `upgrade/ai-dlc-template-v0.2.1`.
 3. Run the sync wrapper from the project root:
 
 ```bash
-python tools/ai_dlc_template_sync.py update --vcs-ref v0.2.0
+python tools/ai_dlc_template_sync.py update --vcs-ref v0.2.1
 ```
 
 4. Review the policy report:
@@ -57,8 +57,8 @@ python tools/ai_dlc_template_sync.py update --vcs-ref v0.2.0
 Troubleshooting:
 
 - `update` is only for Copier-managed Template-Adopted Projects. Do not run it from the `ai_dlc_template` source repository.
-- If `.copier-answers.yml` is missing or does not contain `_src_path`, use the Newly Adopting Project `copier copy --vcs-ref v0.2.0 ... .` flow first.
-- If Copier is installed but not on `PATH`, pass the executable path with `--copier-bin`, for example `python tools/ai_dlc_template_sync.py update --copier-bin "C:\path\to\copier.exe" --vcs-ref v0.2.0`.
+- If `.copier-answers.yml` is missing or does not contain `_src_path`, use the Newly Adopting Project `copier copy --vcs-ref v0.2.1 ... .` flow first.
+- If Copier is installed but not on `PATH`, pass the executable path with `--copier-bin`, for example `python tools/ai_dlc_template_sync.py update --copier-bin "C:\path\to\copier.exe" --vcs-ref v0.2.1`.
 
 ### Newly Adopting Project Brownfield Adoption Flow
 
@@ -78,16 +78,16 @@ If unrelated changes exist, either commit them first or keep them clearly out of
 2. Create an adoption branch from the project root:
 
 ```bash
-git checkout -b adopt/ai-dlc-template-v0.2.0
+git checkout -b adopt/ai-dlc-template-v0.2.1
 ```
 
 3. Apply the AI-DLC template into the existing repository:
 
 ```bash
-copier copy --vcs-ref v0.2.0 https://github.com/miraitechnologies/ai_dlc_template.git .
+copier copy --vcs-ref v0.2.1 https://github.com/miraitechnologies/ai_dlc_template.git .
 ```
 
-Use the project-specific answers when Copier prompts for project name, project intent, template source, template version, and template commit. For `template_version`, use `v0.2.0`; for `template_commit`, use the template commit SHA when known, otherwise `unknown`.
+Use the project-specific answers when Copier prompts for project name, project intent, template source, template version, and template commit. For `template_version`, use `v0.2.1`; for `template_commit`, use the template commit SHA when known, otherwise `unknown`.
 
 4. Preserve existing project identity, source code, tests, root `README.md`, and root `.gitignore`.
 

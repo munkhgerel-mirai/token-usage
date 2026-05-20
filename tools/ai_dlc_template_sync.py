@@ -40,6 +40,7 @@ TEMPLATE_OWNED_EXACT = {
     ".ai-dlc-template.yml.jinja",
     ".copier-answers.yml",
     ".gitignore.jinja",
+    "{{ _copier_conf.answers_file }}.jinja",
     "TEMPLATE_CHECKLIST.md",
     "ai-dlc-paper.md",
     "copier.yml",
@@ -69,7 +70,7 @@ RECOMMENDED_GITIGNORE_ENTRIES = (
 
 COPIER_ANSWERS_FILE = ".copier-answers.yml"
 NEWLY_ADOPTING_COPY_COMMAND = (
-    "copier copy --vcs-ref v0.2.0 https://github.com/miraitechnologies/ai_dlc_template.git ."
+    "copier copy --vcs-ref v0.2.1 https://github.com/miraitechnologies/ai_dlc_template.git ."
 )
 
 
