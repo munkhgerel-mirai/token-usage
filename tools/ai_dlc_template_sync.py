@@ -40,7 +40,7 @@ TEMPLATE_OWNED_EXACT = {
     ".ai-dlc-template.yml.jinja",
     ".copier-answers.yml",
     ".gitignore.jinja",
-    "{{ _copier_conf.answers_file }}.jinja",
+    ".copier_conf.answers_file.jinja",
     "TEMPLATE_CHECKLIST.md",
     "ai-dlc-paper.md",
     "copier.yml",

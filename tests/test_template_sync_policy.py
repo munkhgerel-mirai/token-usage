@@ -34,7 +34,7 @@ def test_template_owned_files_are_allowed():
     assert classify_path("ai-dlc-paper.md") == Ownership.TEMPLATE
     assert classify_path("copier.yml") == Ownership.TEMPLATE
     assert classify_path(".ai-dlc-template.yml") == Ownership.TEMPLATE
-    assert classify_path("{{ _copier_conf.answers_file }}.jinja") == Ownership.TEMPLATE
+    assert classify_path(".copier_conf.answers_file.jinja") == Ownership.TEMPLATE
     assert classify_path("session-logs/README.md") == Ownership.TEMPLATE
     assert classify_path("tools/ai_dlc_template_sync.py") == Ownership.TEMPLATE
 
