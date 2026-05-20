@@ -15,11 +15,6 @@ The AI-DLC template does not own a downstream project's root `.gitignore` after 
 ## Recommended Entries
 
 ```gitignore
-# AI-DLC / local agent state
-.omx/state/
-.omx/logs/
-.omx/tmp/
-
 # Local Python and test caches
 __pycache__/
 *.py[cod]
