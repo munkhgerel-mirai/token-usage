@@ -32,17 +32,75 @@ python tools/ai_dlc_template_sync.py update --vcs-ref v0.2.0
 
 Use this flow when an existing project never used the AI-DLC template.
 
-1. Create an adoption branch, for example `adopt/ai-dlc-template-v0.2.0`.
-2. Preserve existing project identity, source code, tests, `README.md`, and `.gitignore`.
-3. Add the AI-DLC governance layer:
+Run these commands from the root of the Newly Adopting Project, not from the template repository.
+
+1. Confirm the existing project has a clean or intentionally understood git baseline:
+
+```bash
+git status --short
+git log --oneline -10
+copier --version
+```
+
+If unrelated changes exist, either commit them first or keep them clearly out of the adoption commit. If Copier is not installed, install it using the team's approved Python tooling before continuing.
+
+2. Create an adoption branch from the project root:
+
+```bash
+git checkout -b adopt/ai-dlc-template-v0.2.0
+```
+
+3. Apply the AI-DLC template into the existing repository:
+
+```bash
+copier copy --vcs-ref v0.2.0 https://github.com/miraitechnologies/ai_dlc_template.git .
+```
+
+Use the project-specific answers when Copier prompts for project name, project intent, template source, template version, and template commit. For `template_version`, use `v0.2.0`; for `template_commit`, use the template commit SHA when known, otherwise `unknown`.
+
+4. Preserve existing project identity, source code, tests, root `README.md`, and root `.gitignore`.
+
+Copier is configured with `skip_if_exists` for the highest-risk project-owned paths, but the adoption branch must still be reviewed before commit. Do not accept accidental changes to root `README.md`, `.gitignore`, `PROJECT_STATUS.md`, `src/**`, or `tests/**` unless a human explicitly approved those project-owned edits.
+
+5. Add the AI-DLC governance layer:
    - `AGENTS.md` through manual merge
    - `docs/00-methodology/**`
    - reusable `*_TEMPLATE.md` lifecycle artifacts
    - `TEMPLATE_CHECKLIST.md`
    - template sync metadata
-4. If no `.gitignore` exists, create a minimal starter `.gitignore` only after setup approval.
-5. Run `ai-dlc-setup` in audit mode.
-6. Run `ai-dlc-brownfield-discovery` before design or implementation changes.
+
+6. Generate `.gitignore` recommendations without editing `.gitignore` automatically:
+
+```bash
+python tools/ai_dlc_template_sync.py gitignore-report
+```
+
+Review `docs/00-methodology/gitignore_recommendations_report.md`. Apply any recommended `.gitignore` entries only as an approved project-owned change. If no `.gitignore` exists, create a minimal starter `.gitignore` only after setup approval.
+
+7. Run the sync policy report against the adoption branch:
+
+```bash
+python tools/ai_dlc_template_sync.py check-policy --base-ref main
+```
+
+Use the actual base branch name if it is not `main`, for example `master` or `origin/main`. The report must not show unapproved changes to project-owned files. `AGENTS.md` is expected to require manual merge review.
+
+8. Run `ai-dlc-setup` in audit mode to validate required folders, root artifacts, template metadata, ownership rules, placeholders, and git readiness.
+
+9. Run `ai-dlc-brownfield-discovery` before design or implementation changes so the existing codebase is documented before AI-DLC construction work begins.
+
+10. Commit the adoption as a single governance change after review:
+
+```bash
+git status --short
+git add AGENTS.md TEMPLATE_CHECKLIST.md .ai-dlc-template.yml .copier-answers.yml .gitignore.jinja
+git add docs/00-methodology docs/01-inception docs/02-construction docs/03-operations
+git add session-logs/README.md tools/ai_dlc_template_sync.py
+git diff --cached --name-only
+git commit -m "Adopt AI-DLC template governance"
+```
+
+Stage only the approved adoption files. If the project already has documentation under `docs/`, inspect the cached diff before committing and unstage unrelated project docs. Do not include unrelated application changes in the adoption commit.
 
 ## Conflict Handling
 
