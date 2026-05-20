@@ -1,11 +1,18 @@
+import subprocess
+from argparse import Namespace
 from pathlib import Path
+
+import pytest
+import tools.ai_dlc_template_sync as sync
 
 from tools.ai_dlc_template_sync import (
     Ownership,
     build_policy_report,
     classify_path,
+    validate_copier_update_preflight,
     missing_gitignore_entries,
     render_gitignore_report,
+    run_copier_update,
     write_gitignore_report,
 )
 
@@ -100,3 +107,63 @@ def test_write_gitignore_report_lists_recommendations_without_editing_gitignore(
     report_text = output.read_text(encoding="utf-8")
     assert "Recommended additions" in report_text
     assert ".omx/tmp/" in report_text
+
+
+def test_copier_update_preflight_rejects_missing_answers_file(tmp_path: Path):
+    with pytest.raises(RuntimeError) as exc:
+        validate_copier_update_preflight(tmp_path)
+
+    message = str(exc.value)
+    assert "not a Copier-managed Template-Adopted Project" in message
+    assert ".copier-answers.yml" in message
+    assert "copier copy --vcs-ref v0.2.0" in message
+
+
+def test_copier_update_preflight_rejects_answers_without_src_path(tmp_path: Path):
+    (tmp_path / ".copier-answers.yml").write_text("_commit: abc123\n", encoding="utf-8")
+
+    with pytest.raises(RuntimeError) as exc:
+        validate_copier_update_preflight(tmp_path)
+
+    message = str(exc.value)
+    assert "does not contain a valid _src_path" in message
+    assert "Repair the Copier answers metadata" in message
+
+
+def test_copier_update_invokes_copier_when_answers_are_valid(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    (tmp_path / ".copier-answers.yml").write_text(
+        "_src_path: https://github.com/miraitechnologies/ai_dlc_template.git\n",
+        encoding="utf-8",
+    )
+    calls = []
+
+    def fake_run_command(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
+        calls.append((command, cwd))
+        return subprocess.CompletedProcess(command, 0, stdout="updated\n", stderr="")
+
+    monkeypatch.setattr(sync, "run_command", fake_run_command)
+
+    args = Namespace(skip_copier=False, copier_bin="copier", vcs_ref="v0.2.0")
+
+    assert run_copier_update(args, tmp_path) == 0
+    assert calls == [(["copier", "update", "--defaults", "--vcs-ref", "v0.2.0"], tmp_path)]
+
+
+def test_copier_update_reports_missing_copier_executable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    (tmp_path / ".copier-answers.yml").write_text(
+        "_src_path: https://github.com/miraitechnologies/ai_dlc_template.git\n",
+        encoding="utf-8",
+    )
+
+    def fake_run_command(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
+        raise FileNotFoundError(command[0])
+
+    monkeypatch.setattr(sync, "run_command", fake_run_command)
+
+    args = Namespace(skip_copier=False, copier_bin="missing-copier", vcs_ref="v0.2.0")
+
+    with pytest.raises(RuntimeError) as exc:
+        run_copier_update(args, tmp_path)
+
+    assert "Copier executable not found" in str(exc.value)
+    assert "--copier-bin" in str(exc.value)

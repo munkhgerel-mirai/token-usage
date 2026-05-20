@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import enum
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -64,6 +65,11 @@ RECOMMENDED_GITIGNORE_ENTRIES = (
     "!.env.example",
     ".DS_Store",
     "Thumbs.db",
+)
+
+COPIER_ANSWERS_FILE = ".copier-answers.yml"
+NEWLY_ADOPTING_COPY_COMMAND = (
+    "copier copy --vcs-ref v0.2.0 https://github.com/miraitechnologies/ai_dlc_template.git ."
 )
 
 
@@ -145,6 +151,47 @@ def run_command(command: list[str], cwd: Path) -> subprocess.CompletedProcess[st
     return subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
 
 
+def copier_answers_src_path(answers_text: str) -> str | None:
+    for line in answers_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        match = re.match(r"^_src_path\s*:\s*(.*)$", stripped)
+        if not match:
+            continue
+        value = match.group(1).split(" #", 1)[0].strip().strip("'\"")
+        if value and value.lower() not in {"null", "~"}:
+            return value
+    return None
+
+
+def validate_copier_update_preflight(project_root: Path) -> None:
+    answers_file = project_root / COPIER_ANSWERS_FILE
+    if not answers_file.exists():
+        raise RuntimeError(
+            "\n".join(
+                [
+                    "This is not a Copier-managed Template-Adopted Project yet.",
+                    f"Missing required {COPIER_ANSWERS_FILE} with Copier's _src_path metadata.",
+                    "Do not run update from the ai_dlc_template source repository.",
+                    f"For a Newly Adopting Project, run: {NEWLY_ADOPTING_COPY_COMMAND}",
+                ]
+            )
+        )
+
+    src_path = copier_answers_src_path(answers_file.read_text(encoding="utf-8"))
+    if not src_path:
+        raise RuntimeError(
+            "\n".join(
+                [
+                    f"{COPIER_ANSWERS_FILE} exists but does not contain a valid _src_path.",
+                    "Repair the Copier answers metadata or re-adopt the template before running update.",
+                    f"Expected _src_path to point to the AI-DLC template repository, for example: {NEWLY_ADOPTING_COPY_COMMAND}",
+                ]
+            )
+        )
+
+
 def git_lines(args: list[str], cwd: Path) -> tuple[str, ...]:
     completed = run_command(["git", *args], cwd)
     if completed.returncode != 0:
@@ -208,14 +255,27 @@ def write_gitignore_report(project_root: Path, output: Path) -> Path:
 def run_copier_update(args: argparse.Namespace, project_root: Path) -> int:
     if args.skip_copier:
         return 0
+    validate_copier_update_preflight(project_root)
     command = [args.copier_bin, "update", "--defaults"]
     if args.vcs_ref:
         command.extend(["--vcs-ref", args.vcs_ref])
-    completed = run_command(command, project_root)
+    try:
+        completed = run_command(command, project_root)
+    except FileNotFoundError as exc:
+        raise RuntimeError(
+            f"Copier executable not found: {args.copier_bin}. "
+            "Install Copier or pass --copier-bin <path-to-copier.exe>."
+        ) from exc
     if completed.stdout:
         print(completed.stdout, end="")
     if completed.stderr:
         print(completed.stderr, end="", file=sys.stderr)
+    if completed.returncode != 0 and "Template not found" in f"{completed.stdout}\n{completed.stderr}":
+        print(
+            "Copier could not resolve the template source. Check .copier-answers.yml _src_path, "
+            "network access, and whether the requested --vcs-ref exists.",
+            file=sys.stderr,
+        )
     return completed.returncode
 
 

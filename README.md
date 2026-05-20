@@ -37,7 +37,7 @@ Template upgrades may update reusable AI-DLC methodology assets, including `sess
 
 Use this flow when a project already adopted an earlier AI-DLC template version.
 
-1. Confirm the project has `.ai-dlc-template.yml` and `.copier-answers.yml`.
+1. Confirm the project has `.ai-dlc-template.yml` and `.copier-answers.yml`, and that `.copier-answers.yml` contains Copier's `_src_path` value.
 2. Create an upgrade branch, for example `upgrade/ai-dlc-template-v0.2.0`.
 3. Run the sync wrapper from the project root:
 
@@ -54,6 +54,12 @@ python tools/ai_dlc_template_sync.py update --vcs-ref v0.2.0
 6. Run `ai-dlc-setup` in audit mode.
 7. Commit the upgrade as a single template-governance change.
 
+Troubleshooting:
+
+- `update` is only for Copier-managed Template-Adopted Projects. Do not run it from the `ai_dlc_template` source repository.
+- If `.copier-answers.yml` is missing or does not contain `_src_path`, use the Newly Adopting Project `copier copy --vcs-ref v0.2.0 ... .` flow first.
+- If Copier is installed but not on `PATH`, pass the executable path with `--copier-bin`, for example `python tools/ai_dlc_template_sync.py update --copier-bin "C:\path\to\copier.exe" --vcs-ref v0.2.0`.
+
 ### Newly Adopting Project Brownfield Adoption Flow
 
 Use this flow when an existing project never used the AI-DLC template.
@@ -64,7 +70,6 @@ Run these commands from the root of the Newly Adopting Project, not from the tem
 
 ```bash
 git status --short
-git log --oneline -10
 copier --version
 ```
 
