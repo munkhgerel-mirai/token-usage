@@ -43,7 +43,7 @@ def test_policy_report_flags_project_owned_and_manual_merge_changes():
             "AGENTS.md",
             "session-logs/README.md",
             "session-logs/20260520_1200_codex.md",
-            "docs/00-methodology/template_upgrade_guide.md",
+            "docs/00-methodology/template_ownership.md",
         ]
     )
 

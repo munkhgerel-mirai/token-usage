@@ -34,7 +34,7 @@
 | `.ai-dlc-template.yml` | <Present / Missing / Not applicable> | <NOTES> |
 | `.copier-answers.yml` | <Present / Missing / Not applicable> | <NOTES> |
 | `docs/00-methodology/template_ownership.md` | <Present / Missing> | <NOTES> |
-| `docs/00-methodology/template_upgrade_guide.md` | <Present / Missing> | <NOTES> |
+| `README.md` Template Upgrade And Adoption section | <Present / Missing> | <NOTES> |
 | `docs/00-methodology/gitignore_recommendations.md` | <Present / Missing> | <NOTES> |
 
 ## Ownership Policy Validation
