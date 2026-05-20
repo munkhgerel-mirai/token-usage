@@ -1,44 +1,81 @@
 # <UNIT_NAME> Domain Design - Template
 
+**Project:** <PROJECT_NAME>
+**Unit ID:** <UNIT_ID>
+**Date:** <YYYY-MM-DD>
+
+## Approval Status
+
+<Pending review / Approved by <APPROVER> on <DATE> / Changes requested / Deferred>
+
+## Unit Summary
+
+- **Business Capability / Outcome:** <CAPABILITY_OR_OUTCOME>
+- **Linked Story IDs:** <US-001, US-002>
+- **Related NFRs:** <NFR-001>
+- **Related Risks:** <R-001>
+
 ## Domain Model
 
+### Ubiquitous Language
+
+| Term | Definition | Notes |
+|------|------------|-------|
+| <TERM> | <DEFINITION> | <NOTES> |
+
 ### Aggregates
-- <AGGREGATE_NAME>
+
+| Aggregate | Consistency Boundary | Invariants | Linked Stories |
+|-----------|----------------------|------------|----------------|
+| <AGGREGATE_NAME> | <BOUNDARY> | <TESTABLE_INVARIANTS> | <US_IDS> |
 
 ### Entities
-- <ENTITY_NAME>
+
+| Entity | Identity | Behaviors | Parent Aggregate |
+|--------|----------|-----------|------------------|
+| <ENTITY_NAME> | <IDENTITY> | <BEHAVIORS> | <AGGREGATE_NAME> |
 
 ### Value Objects
-- <VALUE_OBJECT_NAME>
+
+| Value Object | Attributes | Equality Rule | Validation |
+|--------------|------------|---------------|------------|
+| <VALUE_OBJECT_NAME> | <ATTRIBUTES> | <EQUALITY_RULE> | <VALIDATION> |
 
 ### Domain Events
-- <EVENT_NAME>
+
+| Event | Meaning | Trigger | Consumers |
+|-------|---------|---------|-----------|
+| <PAST_TENSE_EVENT_NAME> | <MEANING> | <TRIGGER> | <CONSUMERS> |
 
 ### Repositories (Interfaces)
-- <REPOSITORY_NAME>
+
+| Repository | Intent-Based Operations | Aggregate |
+|------------|-------------------------|-----------|
+| <REPOSITORY_NAME> | <OPERATIONS> | <AGGREGATE_NAME> |
+
+### Factories
+
+| Factory | Purpose | Inputs | Output |
+|---------|---------|--------|--------|
+| <FACTORY_NAME> | <PURPOSE> | <INPUTS> | <OUTPUT> |
 
 ### Domain Services
-- <SERVICE_NAME>
 
----
+| Service | Responsibility | Why It Is Not Entity/Aggregate Behavior |
+|---------|----------------|-----------------------------------------|
+| <SERVICE_NAME> | <RESPONSIBILITY> | <RATIONALE> |
 
-## Logical Design
+## Open Questions
 
-### NFRs Addressed
-- <NFR_ID>
+- <OPEN_QUESTION>
 
-### Architectural Patterns
-- <PATTERN> - <RATIONALE>
+## Validation Checklist
 
-### Component Architecture
-- <COMPONENT_DESCRIPTION>
-
----
-
-## ADRs
-
-### ADR-001: <TITLE>
-- **Status:** Proposed
-- **Context:** <CONTEXT>
-- **Decision:** <DECISION>
-- **Consequences:** <CONSEQUENCES>
+- [ ] Aggregates have clear consistency boundaries.
+- [ ] Invariants are explicit and testable.
+- [ ] Entities have stable identities.
+- [ ] Value objects are immutable and value-based.
+- [ ] Domain events are named as past-tense facts.
+- [ ] Repositories expose intent-based interfaces only.
+- [ ] Domain services do not become generic transaction scripts.
+- [ ] Technology choices, databases, frameworks, cloud services, schemas, and implementation code are absent from Domain Design.

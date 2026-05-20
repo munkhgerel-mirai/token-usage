@@ -23,7 +23,7 @@ AI-DLC is a development methodology where:
 ## AI-DLC Phases
 
 ### Phase 0: Setup
-- Initialize structure and prompts
+- Initialize structure and skills
 
 ### Phase 1: Inception
 - Clarify intent
@@ -44,11 +44,21 @@ AI-DLC is a development methodology where:
 
 ---
 
-## Prompt Pack
+## Skill Pack
 
-Prompts live in `docs/00-methodology/01-prompts/` and must be followed in order.
+Skills live in `docs/00-methodology/01-skills/` and should be chosen according to the current AI-DLC task.
 
 The canonical methodology reference is `ai-dlc-paper.md`.
+
+## Practical References
+
+- `skill_to_artifact_map.md` - Maps each AI-DLC skill to inputs, plans, outputs, templates, approval gates, and next steps.
+- `quality_gate_checklist.md` - Review checklist for approving AI-DLC artifacts before moving to the next phase.
+- `template_ownership.md` - Defines template-owned, project-owned, and manual-merge files for managed upgrades.
+- Root `README.md` / `Template Upgrade And Adoption` - Explains Template-Adopted Project upgrades and Newly Adopting Project brownfield adoption.
+- `gitignore_recommendations.md` - Reusable ignore guidance that does not overwrite project `.gitignore` files.
+- `01-skills/ai-dlc-inception/references/nfr_catalog.md` - Examples and questions for writing measurable non-functional requirements.
+- `01-skills/ai-dlc-domain-design/references/ddd_reference.md` - Domain-Driven Design reference for technology-agnostic Domain Design.
 
 ---
 

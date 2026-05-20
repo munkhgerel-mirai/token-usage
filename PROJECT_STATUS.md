@@ -12,26 +12,29 @@
 
 ## Current Status
 
-**Phase:** <SETUP | INCEPTION | CONSTRUCTION | OPERATIONS>
-**Status:** <NOT_STARTED | IN_PROGRESS | BLOCKED | COMPLETE>
+**Phase:** SETUP  
+**Status:** NOT STARTED
 
 ---
 
 ## Recent Decisions
 
-- <DECISION_1>
-- <DECISION_2>
+- No project decisions recorded yet.
 
 ---
 
 ## Next Steps
 
-1. <NEXT_STEP_1>
-2. <NEXT_STEP_2>
+1. Replace project identity placeholders in active project-specific artifacts.
+2. Run `ai-dlc-setup` to validate project readiness.
+3. Begin `ai-dlc-inception` after setup validation is approved.
+4. Record future project session history in `session-logs/`.
 
 ---
 
 ## Risks / Blockers
 
-- <RISK_OR_BLOCKER_1>
-- <RISK_OR_BLOCKER_2>
+- Project-specific placeholders have not been replaced.
+- Setup validation has not been completed.
+- Git readiness has not been checked for this project clone.
+- Technology decisions require a recorded Human Selection Gate before ADR approval or downstream use.

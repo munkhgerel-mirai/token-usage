@@ -1,3 +1,3 @@
 # Design Plans
 
-Store approved design and logical design execution plans here.
+Store approved construction, setup, domain-design, logical-design, and code-generation execution plans here.

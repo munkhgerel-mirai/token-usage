@@ -1,0 +1,57 @@
+_min_copier_version: "9.0.0"
+_templates_suffix: ".jinja"
+_answers_file: ".copier-answers.yml"
+_exclude:
+  - "copier.yml"
+  - "~*"
+  - "*.py[co]"
+  - "__pycache__"
+  - ".git"
+  - ".DS_Store"
+  - ".svn"
+  - "session-logs/*.md"
+  - "!session-logs/README.md"
+  - "tests/test_template_sync_policy.py"
+  - "{% if _copier_operation == 'update' %}README.md{% endif %}"
+  - "{% if _copier_operation == 'update' %}.gitignore{% endif %}"
+  - "{% if _copier_operation == 'update' %}.gitignore.jinja{% endif %}"
+  - "{% if _copier_operation == 'update' %}PROJECT_STATUS.md{% endif %}"
+  - "{% if _copier_operation == 'update' %}src/**{% endif %}"
+  - "{% if _copier_operation == 'update' %}tests/**{% endif %}"
+_skip_if_exists:
+  - "README.md"
+  - ".gitignore"
+  - "PROJECT_STATUS.md"
+  - "src/**"
+  - "tests/**"
+_message_after_copy: |
+  AI-DLC template files have been generated.
+  Next: read TEMPLATE_CHECKLIST.md, run ai-dlc-setup, and approve the setup plan before execution.
+_message_after_update: |
+  AI-DLC template files have been updated.
+  Next: run python tools/ai_dlc_template_sync.py check-policy and review any manual-merge or .gitignore recommendation reports.
+
+project_name:
+  type: str
+  default: "<PROJECT_NAME>"
+  help: "Project display name for AI-DLC metadata."
+
+project_intent:
+  type: str
+  default: "<INTENT>"
+  help: "Draft project intent recorded in AI-DLC metadata."
+
+template_source:
+  type: str
+  default: "https://github.com/miraitechnologies/ai_dlc_template.git"
+  help: "Canonical AI-DLC template repository URL."
+
+template_version:
+  type: str
+  default: "v0.2.0"
+  help: "AI-DLC template version applied to this project."
+
+template_commit:
+  type: str
+  default: "unknown"
+  help: "Template commit applied to this project, when known."
