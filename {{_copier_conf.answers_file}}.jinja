@@ -1,0 +1,5 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY.
+{% set applied_template_ref = _copier_answers._commit | default(template_version, true) -%}
+{% set answers = _copier_answers.copy() -%}
+{% set _ = answers.update({"template_version": applied_template_ref, "template_commit": applied_template_ref}) -%}
+{{ answers|to_nice_yaml -}}

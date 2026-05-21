@@ -34,7 +34,7 @@ def test_template_owned_files_are_allowed():
     assert classify_path("ai-dlc-paper.md") == Ownership.TEMPLATE
     assert classify_path("copier.yml") == Ownership.TEMPLATE
     assert classify_path(".ai-dlc-template.yml") == Ownership.TEMPLATE
-    assert classify_path(".copier_conf.answers_file.jinja") == Ownership.TEMPLATE
+    assert classify_path("{{_copier_conf.answers_file}}.jinja") == Ownership.TEMPLATE
     assert classify_path("session-logs/README.md") == Ownership.TEMPLATE
     assert classify_path("tools/ai_dlc_template_sync.py") == Ownership.TEMPLATE
 
@@ -147,7 +147,29 @@ def test_copier_update_invokes_copier_when_answers_are_valid(tmp_path: Path, mon
     args = Namespace(skip_copier=False, copier_bin="copier", vcs_ref="v0.2.1")
 
     assert run_copier_update(args, tmp_path) == 0
-    assert calls == [(["copier", "update", "--defaults", "--vcs-ref", "v0.2.1"], tmp_path)]
+    assert calls == [
+        (
+            [
+                "copier",
+                "update",
+                "--defaults",
+                "--vcs-ref",
+                "v0.2.1",
+                "--data",
+                "template_version=v0.2.1",
+                "--data",
+                "template_commit=v0.2.1",
+            ],
+            tmp_path,
+        )
+    ]
+
+
+def test_copier_answers_template_uses_dynamic_output_filename():
+    project_root = Path(__file__).resolve().parents[1]
+
+    assert (project_root / "{{_copier_conf.answers_file}}.jinja").exists()
+    assert not (project_root / ".copier_conf.answers_file.jinja").exists()
 
 
 def test_copier_update_reports_missing_copier_executable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

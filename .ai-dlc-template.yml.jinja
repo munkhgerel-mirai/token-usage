@@ -1,8 +1,9 @@
+{% set applied_template_ref = _copier_answers._commit | default(template_version, true) -%}
 template:
   name: "ai-dlc-template"
   source: "{{ template_source }}"
-  applied_version: "{{ template_version }}"
-  applied_commit: "{{ template_commit }}"
+  applied_version: "{{ applied_template_ref }}"
+  applied_commit: "{{ applied_template_ref }}"
   sync_tool: "copier"
   ownership_policy_version: "v0.2.0"
   ownership_policy: "docs/00-methodology/template_ownership.md"

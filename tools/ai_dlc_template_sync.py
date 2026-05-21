@@ -41,6 +41,7 @@ TEMPLATE_OWNED_EXACT = {
     ".copier-answers.yml",
     ".gitignore.jinja",
     ".copier_conf.answers_file.jinja",
+    "{{_copier_conf.answers_file}}.jinja",
     "TEMPLATE_CHECKLIST.md",
     "ai-dlc-paper.md",
     "copier.yml",
@@ -259,7 +260,16 @@ def run_copier_update(args: argparse.Namespace, project_root: Path) -> int:
     validate_copier_update_preflight(project_root)
     command = [args.copier_bin, "update", "--defaults"]
     if args.vcs_ref:
-        command.extend(["--vcs-ref", args.vcs_ref])
+        command.extend(
+            [
+                "--vcs-ref",
+                args.vcs_ref,
+                "--data",
+                f"template_version={args.vcs_ref}",
+                "--data",
+                f"template_commit={args.vcs_ref}",
+            ]
+        )
     try:
         completed = run_command(command, project_root)
     except FileNotFoundError as exc:
