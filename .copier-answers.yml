@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY.
+_commit: "b8a9695b24868fa0b6b68ad0d1466e5df066ef03"
+_src_path: "https://github.com/miraitechnologies/ai_dlc_template.git"
+project_name: "Token Usage"
+project_intent: "Track and analyze AI token usage for project workflows."
+template_source: "https://github.com/miraitechnologies/ai_dlc_template.git"
+template_version: "v0.2.1"
+template_commit: "b8a9695b24868fa0b6b68ad0d1466e5df066ef03"

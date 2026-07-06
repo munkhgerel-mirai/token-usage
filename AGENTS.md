@@ -1,4 +1,4 @@
-# <PROJECT_NAME> - AI-DLC Agent Guide
+# Token Usage - AI-DLC Agent Guide
 
 ## Purpose
 
@@ -92,13 +92,13 @@ On fresh clones, `session-logs/` may contain only this README. In that case, rec
 
 ---
 
-## Placeholders
+## Placeholder Policy
 
-Replace any placeholders such as:
-- `<PROJECT_NAME>`
-- `<INTENT>`
-- `<UNIT_NAME>`
-- `<DOMAIN_ENTITY>`
+Project identity placeholders have been resolved for this project:
+- Project name: Token Usage
+- Draft intent: Track and analyze AI token usage for project workflows.
+
+Reusable placeholders in `*_TEMPLATE.md`, Copier defaults, methodology examples, and future generated lifecycle artifacts may remain until their approved phase creates project-specific outputs. Replace unit and domain placeholders only when creating approved phase artifacts.
 
 ---
 
