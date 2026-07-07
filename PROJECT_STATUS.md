@@ -12,8 +12,8 @@ Track and analyze AI token usage for project workflows.
 
 ## Current Status
 
-**Phase:** SETUP  
-**Status:** SETUP VALIDATED; PLACEHOLDER APP/TEST REPLACED
+**Phase:** INCEPTION  
+**Status:** INCEPTION COMPLETE — READY FOR UNITS
 
 ---
 
@@ -30,14 +30,68 @@ Track and analyze AI token usage for project workflows.
 - Human reviewed the root `.gitignore` on 2026-07-07.
 - `README.md` was updated for the Token Usage project on 2026-07-07.
 - Placeholder app/test behavior was replaced with Token Usage implementation and behavior tests on 2026-07-07; filenames were retained for this narrow slice.
+- Inception phase completed on 2026-07-07. Artifacts approved by human.
+- CLI summary and CSV export commands explicitly removed from Phase 1 scope on 2026-07-07 per human decision; web UI dashboard is the sole reporting interface.
+
+---
+
+## Inception Artifacts
+
+| Artifact | File | Status |
+|----------|------|--------|
+| Inception plan | `docs/01-inception/99-plans/inception_plan.md` | Complete — approved |
+| Intent clarification | `docs/01-inception/01-intent-clarification/intent_clarification.md` | Complete |
+| User stories | `docs/01-inception/02-user-stories/all_user_stories.md` | Complete — 8 active stories |
+| NFRs | `docs/01-inception/03-nfrs/nfrs.md` | Complete — 15 NFRs |
+| Risk register | `docs/01-inception/04-risks/risk_register.md` | Complete — 12 risks |
+
+---
+
+## Phase 1 Scope (Approved)
+
+**In scope:**
+- Real-time hook capturing token usage from OpenAI and Anthropic SDK calls
+- SQLite storage (local, configurable path)
+- Web UI dashboard with Marimekko chart (usage by model and workflow)
+- Date-range filtering in dashboard
+- Malformed record handling (log, skip, warn)
+
+**Out of scope (Phase 1):**
+- CLI text summary or export commands
+- Multi-user authentication and authorization
+- Cloud deployment
+- Billing system integrations
+- Enforced quota rules or alerts
+- Providers other than OpenAI and Anthropic
+- Data retention/deletion policy enforcement
+
+---
+
+## Key Open Questions (Deferred to Construction)
+
+| ID | Question |
+|----|----------|
+| OQ-01 | Web framework for dashboard UI (Flask, Streamlit, or other) — resolved at technology decision gate |
+| OQ-04 | Workflow label convention — caller-supplied string; defaults to `"default"` |
+| OQ-05 | Marimekko chart metric — total tokens primary; prompt/completion drill-down deferred |
+
+---
+
+## High-Rated Risks
+
+| ID | Risk | Mitigation owner |
+|----|------|-----------------|
+| R-02 | Provider SDK breaking changes | Construction — adapter isolation + pinned deps |
+| R-05 | Workflow label not adopted by developers | Construction — prominent API design |
 
 ---
 
 ## Next Steps
 
-1. Review the git remote before pushing Token Usage project commits.
-2. Optionally rename retained placeholder filenames in a separately approved structure cleanup.
-3. Begin `ai-dlc-inception` after remaining setup follow-ups are resolved or explicitly accepted.
+1. Run `ai-dlc-units` skill to decompose the intent into Units (bounded work blocks).
+2. Complete technology decision gate (OQ-01: web framework + Marimekko chart library).
+3. Clean up placeholder filenames (`src/placeholder_app.py`, `tests/test_placeholder.py`) as first task of construction plan.
+4. Review git remote before pushing Token Usage project commits.
 
 ---
 
@@ -45,4 +99,4 @@ Track and analyze AI token usage for project workflows.
 
 - Remote still points at the AI-DLC template source; review before pushing Token Usage project commits.
 - Source and test filenames still contain `placeholder`; contents are real Token Usage implementation/tests.
-- Technology decisions require a recorded Human Selection Gate before ADR approval or downstream use.
+- Technology decisions (web framework, chart library) require a recorded Human Selection Gate before ADR approval or downstream use.
