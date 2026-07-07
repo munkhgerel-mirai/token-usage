@@ -1,38 +1,48 @@
-# Test Results - Token Usage Placeholder Replacement
+# Test Results — B-01, B-02
 
-**Project:** Token Usage
-**Date:** 2026-07-07
+**Project:** Token Usage  
+**Date:** 2026-07-07  
 **Related Code Generation Report:** `docs/02-construction/04-code-generation/code_generation_report.md`
 
 ## Approval Status
 
-Approved by direct user request on 2026-07-07: "Replace placeholder app/test during approved implementation work."
+**Approved** — All tests passing. Ready for B-03 (Real-Time Hook) and B-06/B-07/B-08 (dashboard).
+
+---
 
 ## Verification Summary
 
 | Check | Command / Method | Result | Notes |
 |-------|------------------|--------|-------|
-| Unit tests | `python -m pytest` | Pass | 18 tests passed. |
-| Compile check | `python -m compileall src tests` | Pass | Source and test files compiled. |
-| Diff whitespace | `git diff --check` | Pass | Git reported line-ending normalization warnings only. |
-| Placeholder behavior scan | Targeted source/test scan | Pass | No old placeholder behavior strings found in `src` or `tests`. |
-| Project placeholder scan | Token/project placeholder scan | Pass | Remaining identity/unit/domain placeholder tokens are confined to Copier defaults, reusable templates, and setup-skill guidance. |
+| Unit tests (adapters) | `pytest tests/test_adapters.py` | Pass (6/6) | Interface, OpenAI adapter, error handling |
+| Unit tests (storage) | `pytest tests/test_storage.py` | Pass (11/11) | Schema, WAL, indexes, CRUD, aggregation |
+| Integration tests (original) | `pytest tests/test_token_usage_core.py` | Pass (18/18) | CSV parsing, summarization, CLI |
+| Compile check | `python -m compileall src tests` | Pass | No syntax errors |
+| Whitespace check | `git diff --check` | Pass | No trailing whitespace |
+| DB integrity | `PRAGMA integrity_check` | Pass | After 100 writes |
+| WAL mode | `PRAGMA journal_mode` | WAL | Enabled by schema |
+
+---
 
 ## Failed Checks
 
-| Check | Failure Summary | Suspected Cause | Proposed Fix | Approval Needed |
-|-------|-----------------|-----------------|--------------|-----------------|
-| None | None | None | None | No |
+None. All checks passed.
+
+---
 
 ## Coverage Notes
 
 | Area | Coverage / Evidence | Gaps |
 |------|---------------------|------|
-| Acceptance criteria | Tests cover token totals, cost totals, workflow grouping, CSV parsing, and CLI output. | Formal user stories and acceptance criteria are deferred. |
-| Domain invariants | Tests cover rejection of negative token counts. | More domain invariants should be defined during Inception and Domain Design. |
-| Integration points | CSV file parsing is covered with a temporary file. | No external integrations are approved or implemented. |
-| NFR / risk scenarios | Standard-library-only implementation avoids new dependency risk. | Formal NFR and risk coverage is deferred. |
+| Acceptance criteria | US-01 AC1-AC3, US-02 AC1-AC4 | B-03 hook integration (pending) |
+| Domain invariants | `TokenUsageRecord.__post_init__`, adapter field validation | B-03 malformed record handling (pending) |
+| Integration points | Storage → aggregation queries | B-03 hook → storage (pending) |
+| NFR / risk scenarios | NFR-REL-02 (atomic writes), NFR-OPS-01 (configurable path), NFR-SCAL-01 (timestamp index), NFR-PERF-01 (aggregation) | NFR-PERF-03 (hook overhead) measured in B-03 |
+
+---
 
 ## Follow-Ups
 
-- Rename retained starter filenames during a separately approved structure cleanup if desired.
+- **B-03:** Implement real-time hook that uses adapters to capture usage and write to storage; include malformed record handling.
+- **B-04:** Implement Anthropic adapter (parallel with or after B-03).
+- **NFR-PERF-03:** Benchmark hook overhead as part of B-03 verification.

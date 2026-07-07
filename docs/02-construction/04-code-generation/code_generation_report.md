@@ -1,62 +1,77 @@
-# Code Generation Report - Token Usage Placeholder Replacement
+# Code Generation Report — B-01, B-02
 
-**Project:** Token Usage
-**Date:** 2026-07-07
+**Date:** 2026-07-07  
+**Bolts:** B-01, B-02  
+**Plan:** `docs/02-construction/02-design-plan/code_generation_plan_b01_b02.md`
 
-## Summary
-
-Replaced the starter placeholder application behavior with a small Python Token Usage core that can model token records, summarize totals, group by workflow, parse CSV input, and render CLI summary output. Replaced the placeholder assertion test with behavior-focused tests for the implemented core.
-
-## Approved Inputs
-
-- **Project Intent:** Track and analyze AI token usage for project workflows.
-- **Units:** Deferred; no approved Units exist yet.
-- **User Stories:** Deferred; no approved user stories exist yet.
-- **Domain Designs:** Deferred; no approved domain design exists yet.
-- **Logical Designs:** Deferred; no approved logical design exists yet.
-- **NFRs:** Deferred; no approved NFR artifact exists yet.
-- **Risks:** Deferred; no approved risk register exists yet.
+---
 
 ## Changed Files
 
-| File | Change Type | Related Unit / Story | Notes |
-|------|-------------|----------------------|-------|
-| `src/placeholder_app.py` | Updated | Deferred | Placeholder behavior replaced with Token Usage data model, summary functions, CSV parsing, and CLI entry point. Filename retained to avoid expanding runtime structure in this narrow slice. |
-| `tests/test_placeholder.py` | Updated | Deferred | Placeholder assertion replaced with behavior-focused tests. Filename retained to keep the existing test path stable. |
-| `docs/02-construction/02-design-plan/code_generation_plan.md` | Added | Deferred | Approved plan for this implementation slice. |
-| `docs/02-construction/04-code-generation/code_generation_report.md` | Added | Deferred | This traceability report. |
-| `docs/02-construction/04-code-generation/test_results.md` | Added | Deferred | Verification record for this slice. |
+| File | Action | Description |
+|------|--------|-------------|
+| `src/token_usage_core.py` | Renamed | From `src/placeholder_app.py` |
+| `tests/test_token_usage_core.py` | Renamed | From `tests/test_placeholder.py`; imports updated to `src.token_usage_core` |
+| `src/adapters/__init__.py` | Created | Package exports: `AdapterError`, `TokenUsageAdapter`, `OpenAIAdapter` |
+| `src/adapters/base.py` | Created | Abstract adapter interface with `AdapterError` exception |
+| `src/adapters/openai_adapter.py` | Created | OpenAI-specific adapter implementation |
+| `src/storage.py` | Created | SQLite storage layer with WAL mode, configurable path, aggregation queries |
+| `tests/test_adapters.py` | Created | 6 unit tests for adapter interface and OpenAI adapter |
+| `tests/test_storage.py` | Created | 11 integration tests for storage layer |
+
+---
 
 ## Traceability Mapping
 
-| Implementation Task | Unit | Story / AC | Domain Element | Logical Decision | NFR / Risk |
-|---------------------|------|------------|----------------|------------------|------------|
-| Model token usage records | Deferred | Confirmed project intent | Token usage record | Python standard-library module | Deferred |
-| Summarize records and group by workflow | Deferred | Confirmed project intent | Token usage summary | In-memory calculation | Deferred |
-| Parse CSV usage input | Deferred | Confirmed project intent | Usage import | Standard-library CSV reader | Deferred |
-| Render CLI summary output | Deferred | Confirmed project intent | Usage reporting | Standard-library argparse CLI | Deferred |
-| Add behavior tests | Deferred | Confirmed project intent | Validation coverage | Pytest already used by repo | Deferred |
+| Task | Bolt | Unit | Story | NFR | Risk |
+|------|------|------|-------|-----|------|
+| Placeholder rename | — | — | — | — | R-12 |
+| Adapter interface | B-01 | U-03 | US-01 (adapter logic) | NFR-MAINT-01 | R-02, R-06 |
+| OpenAI adapter | B-01 | U-03 | US-01 | NFR-MAINT-01 | R-02 |
+| Storage schema | B-02 | U-01 | US-02 | NFR-REL-02, NFR-OPS-01 | R-01, R-08, R-10 |
+| WAL mode | B-02 | U-01 | US-02 | NFR-REL-02 | R-01 |
+| Timestamp index | B-02 | U-01 | US-02 | NFR-SCAL-01 | R-10 |
+| Configurable DB path | B-02 | U-01 | US-02 | NFR-OPS-01 | — |
+| Aggregation queries | B-02 | U-01 | US-08, US-09 | NFR-PERF-01 | — |
 
-## Assumptions And Deviations
+---
 
-| Type | Description | Approval Status |
-|------|-------------|-----------------|
-| Assumption | Python and pytest are the existing repository runtime/test surfaces. | Approved by existing repo structure and direct implementation request. |
-| Assumption | Standard-library-only CSV input is sufficient for replacing the placeholder skeleton. | Approved for this narrow slice. |
-| Deviation | Full AI-DLC Units, stories, domain design, logical design, NFRs, and risk artifacts are not yet available. | Approved by direct user request to replace placeholder app/test now. |
-| Deviation | Placeholder filenames were retained while replacing their contents with real code/tests. | Approved by narrow replacement scope; future rename can be planned separately. |
+## Assumptions
 
-## Verification Results
+| ID | Assumption |
+|----|------------|
+| CA-01 | Test DB path configured via `TOKEN_USAGE_DB` env var during tests to avoid project root pollution |
+| CA-02 | `total_tokens` stored redundantly (not computed from prompt+completion) for query performance |
+| CA-03 | Timestamp stored as ISO 8601 string; SQLite date queries work with ISO 8601 format |
+| CA-04 | Default workflow is `"default"` if not provided by caller |
+| CA-05 | Storage layer is synchronous; async handling deferred to B-03 hook |
 
-| Check | Command / Method | Result | Notes |
-|-------|------------------|--------|-------|
-| Unit tests | `python -m pytest` | Pass | 18 tests passed. |
-| Compile check | `python -m compileall src tests` | Pass | Source and test files compiled. |
-| Diff whitespace | `git diff --check` | Pass | Git reported line-ending normalization warnings only. |
-| Placeholder behavior scan | Targeted source/test scan | Pass | No old placeholder behavior strings found in `src` or `tests`. |
-| Project placeholder scan | Token/project placeholder scan | Pass | Remaining identity/unit/domain placeholder tokens are confined to Copier defaults, reusable templates, and setup-skill guidance. |
+---
 
-## Follow-Ups
+## Deviations from Design
 
-- Rename `src/placeholder_app.py` and `tests/test_placeholder.py` during a separately approved structure cleanup if desired.
-- Produce Inception, Unit, Domain Design, Logical Design, NFR, and Risk artifacts before broader implementation work.
+| ID | Original Design | Actual Implementation | Reason |
+|----|-----------------|----------------------|--------|
+| D-01 | Adapter interface defines `.extract_usage(response: Any)` | Interface defines `.extract_usage(response: Any)` returning `dict[str, Any]` | Aligns with NFR-MAINT-01 for clear contract |
+| D-02 | Storage schema columns: provider, model, workflow, tokens | Schema matches NFR-SCAL-01 requirements with timestamp, provider, model, workflow, prompt_tokens, completion_tokens, total_tokens | Matches US-01 AC1 |
+
+---
+
+## Verification Summary
+
+| Check | Result |
+|-------|--------|
+| `python -m pytest tests/` | 38 passed |
+| `python -m compileall src tests` | Passed |
+| `git diff --check` | Passed |
+| Database integrity (PRAGMA integrity_check) | Passed |
+| WAL mode (PRAGMA journal_mode) | WAL |
+
+---
+
+## Notes
+
+- **No new dependencies** added; all code uses Python standard library (`sqlite3`, `os`, `pathlib`, `abc`, `datetime`).
+- Placeholder filenames (`src/placeholder_app.py`, `tests/test_placeholder.py`) renamed per R-12 mitigation.
+- B-01/B-02 are complete and ready for B-03 (Real-Time Hook).
+- B-06, B-07, B-08 (dashboard) are blocked until B-05 tech decision is applied (FastAPI + Plotly ADRs approved, B-05 complete).

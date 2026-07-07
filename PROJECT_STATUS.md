@@ -1,6 +1,7 @@
 # Token Usage Project Status
 
-**Last Updated:** 2026-07-07
+**Last Updated:** 2026-07-07  
+**Status Note:** B-01, B-02 complete. 38 tests passing. Ready for B-03 (hook) and B-04 (Anthropic adapter).
 
 ---
 
@@ -13,7 +14,7 @@ Track and analyze AI token usage for project workflows.
 ## Current Status
 
 **Phase:** CONSTRUCTION  
-**Status:** B-05 COMPLETE — DASHBOARD BOLTS UNBLOCKED (B-06, B-07, B-08)
+**Status:** B-01, B-02 COMPLETE — READY FOR B-03 (HOOK), B-04 (ANTHROPIC), B-06/B-07/B-08 (DASHBOARD)
 
 ---
 
@@ -29,7 +30,8 @@ Track and analyze AI token usage for project workflows.
 - Inception phase completed on 2026-07-07. Artifacts approved by human.
 - CLI summary and CSV export removed from Phase 1 scope on 2026-07-07; web UI dashboard is the sole reporting interface.
 - Units and Bolts completed on 2026-07-07. 3 Units and 9 Bolts approved by human.
-- B-05 Technology Decision Gate completed on 2026-07-07. ADR-001 (FastAPI+Uvicorn+Jinja2) and ADR-002 (Plotly) approved by human. Matplotlib rejected due to tooltip limitation.
+- B-05 Technology Decision Gate completed on 2026-07-07. ADR-001 (FastAPI+Uvicorn+Jinja2) and ADR-002 (Plotly) approved by human.
+- B-01, B-02 completed on 2026-07-07. Placeholder filenames cleaned up, B-01 adapters (base + OpenAI), B-02 storage (SQLite, WAL, aggregation) implemented with 17 new tests; 38 total tests passing.
 
 ---
 
@@ -46,6 +48,9 @@ Track and analyze AI token usage for project workflows.
 | Bolts plan | `docs/01-inception/06-bolts/bolts_plan.md` | Complete — 9 Bolts |
 | Units and Bolts plan | `docs/01-inception/99-plans/units_and_bolts_plan.md` | Complete — approved |
 | Technology decisions | `docs/02-construction/01-architecture/technology_decisions.md` | Complete — ADR-001, ADR-002 approved |
+| Code generation | `docs/02-construction/02-design-plan/code_generation_plan_b01_b02.md` | Complete — B-01, B-02 approved |
+| Code generation report | `docs/02-construction/04-code-generation/code_generation_report.md` | Complete |
+| Test results | `docs/02-construction/04-code-generation/test_results.md` | Complete — 38 tests passing |
 
 ---
 
@@ -53,11 +58,11 @@ Track and analyze AI token usage for project workflows.
 
 | Unit ID | Name | Stories | Status |
 |---------|------|---------|--------|
-| U-01 | Token Capture Infrastructure | US-01, US-02, US-06, US-07 | Ready for construction |
-| U-02 | Dashboard Visualisation | US-04, US-05, US-08, US-09 | Blocked on B-05 (tech decision) |
-| U-03 | Provider Adapters | US-01 (adapter logic) | Ready for construction |
+| U-01 | Token Capture Infrastructure | US-01, US-02, US-06, US-07 | **Construction complete (B-01, B-02)** |
+| U-02 | Dashboard Visualisation | US-04, US-05, US-08, US-09 | Ready (unblocked by B-05) |
+| U-03 | Provider Adapters | US-01 (adapter logic) | **Construction complete (B-01)** |
 
-**Dependency chain:** U-03 → U-01 → U-02
+**Dependency chain:** U-03 (complete) → U-01 (complete) → U-02
 
 ---
 
@@ -65,13 +70,13 @@ Track and analyze AI token usage for project workflows.
 
 | Bolt | Unit | Title | Status | Parallel |
 |------|------|-------|--------|----------|
-| B-01 | U-03 | Provider Adapter Skeleton + OpenAI | Ready | Parallel with B-02 |
-| B-02 | U-01 | SQLite Storage Layer | Ready | Parallel with B-01 |
-| B-03 | U-01 | Real-Time Hook + Malformed Handling | Not started | After B-01, B-02 |
-| B-04 | U-03 | Anthropic Adapter | Not started | Parallel with B-03 |
-| B-05 | U-02 | Technology Decision Gate | **Complete** | — |
-| B-06 | U-02 | Dashboard Data Query Layer | Ready (unblocked) | After B-02 |
-| B-07 | U-02 | Marimekko Chart Component | Ready (unblocked) | Parallel with B-06 |
+| B-01 | U-03 | Provider Adapter Skeleton + OpenAI | **Complete** | — |
+| B-02 | U-01 | SQLite Storage Layer | **Complete** | — |
+| B-03 | U-01 | Real-Time Hook + Malformed Handling | Ready | After B-01, B-02 |
+| B-04 | U-03 | Anthropic Adapter | Ready | After B-01 |
+| B-05 | U-02 | Technology Decision Gate | Complete | — |
+| B-06 | U-02 | Dashboard Data Query Layer | Ready | After B-02 |
+| B-07 | U-02 | Marimekko Chart Component | Ready | Parallel with B-06 |
 | B-08 | U-02 | Dashboard Web Server + Date Filter | Not started | After B-06, B-07 |
 | B-09 | All | End-to-End Validation + NFR Verification | Not started | After all |
 
@@ -120,17 +125,15 @@ Track and analyze AI token usage for project workflows.
 
 ## Next Steps
 
-1. **B-01** (parallel) — Provider Adapter Skeleton + OpenAI adapter (`src/adapters/`).
-2. **B-02** (parallel) — SQLite Storage Layer (`src/storage.py`).
-3. **B-03** (after B-01 + B-02) — Real-Time Hook + Malformed Record Handling (`src/hook.py`).
-4. **B-04** (parallel with B-03) — Anthropic Adapter (`src/adapters/anthropic_adapter.py`).
-5. Clean up placeholder filenames (`src/placeholder_app.py`, `tests/test_placeholder.py`) as first task of construction plan.
-6. Review git remote before pushing Token Usage project commits.
+1. **B-03** (after B-01 + B-02) — Real-Time Hook + Malformed Record Handling (`src/hook.py`).
+2. **B-04** (after B-01) — Anthropic Adapter (`src/adapters/anthropic_adapter.py`).
+3. Clean up placeholder filenames (`src/placeholder_app.py`, `tests/test_placeholder.py`) — completed in B-01/B-02.
+4. Review git remote before pushing Token Usage project commits.
 
 ---
 
 ## Risks / Blockers
 
 - Remote still points at the AI-DLC template source; review before pushing Token Usage project commits.
-- Source and test filenames still contain `placeholder`; contents are real Token Usage implementation/tests.
-- No active blockers for construction — B-01, B-02 ready to start.
+- No placeholder filenames remaining (renamed in B-01/B-02).
+- No active blockers — B-03 ready to start.
