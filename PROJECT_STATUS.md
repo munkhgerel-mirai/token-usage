@@ -13,7 +13,7 @@ Track and analyze AI token usage for project workflows.
 ## Current Status
 
 **Phase:** INCEPTION  
-**Status:** INCEPTION COMPLETE — READY FOR UNITS
+**Status:** UNITS AND BOLTS COMPLETE — READY FOR TECHNOLOGY DECISION GATE (B-05)
 
 ---
 
@@ -23,15 +23,12 @@ Track and analyze AI token usage for project workflows.
 - Draft project intent set to `Track and analyze AI token usage for project workflows.`
 - Reusable `*_TEMPLATE.md`, Copier default, methodology, and example placeholders remain intentionally templated.
 - Git readiness baseline checked on 2026-07-07; working tree was clean before this setup slice.
-- Full `ai-dlc-setup` validation completed on 2026-07-07; required folders, root governance artifacts, skill pack files, and reusable templates are present.
-- Human confirmed on 2026-07-07 that the draft intent is correct.
-- Human confirmed on 2026-07-07 that this repository is the Token Usage project.
-- Concrete AI-DLC/Copier metadata files were created for the Token Usage project using template `v0.2.1`.
-- Human reviewed the root `.gitignore` on 2026-07-07.
-- `README.md` was updated for the Token Usage project on 2026-07-07.
-- Placeholder app/test behavior was replaced with Token Usage implementation and behavior tests on 2026-07-07; filenames were retained for this narrow slice.
+- Full `ai-dlc-setup` validation completed on 2026-07-07.
+- `README.md` updated for the Token Usage project on 2026-07-07.
+- Placeholder app/test behavior replaced with Token Usage implementation on 2026-07-07; filenames retained for this narrow slice.
 - Inception phase completed on 2026-07-07. Artifacts approved by human.
-- CLI summary and CSV export commands explicitly removed from Phase 1 scope on 2026-07-07 per human decision; web UI dashboard is the sole reporting interface.
+- CLI summary and CSV export removed from Phase 1 scope on 2026-07-07; web UI dashboard is the sole reporting interface.
+- Units and Bolts completed on 2026-07-07. 3 Units and 9 Bolts approved by human.
 
 ---
 
@@ -44,6 +41,39 @@ Track and analyze AI token usage for project workflows.
 | User stories | `docs/01-inception/02-user-stories/all_user_stories.md` | Complete — 8 active stories |
 | NFRs | `docs/01-inception/03-nfrs/nfrs.md` | Complete — 15 NFRs |
 | Risk register | `docs/01-inception/04-risks/risk_register.md` | Complete — 12 risks |
+| Units composition | `docs/01-inception/05-units/units_composition.md` | Complete — 3 Units |
+| Bolts plan | `docs/01-inception/06-bolts/bolts_plan.md` | Complete — 9 Bolts |
+| Units and Bolts plan | `docs/01-inception/99-plans/units_and_bolts_plan.md` | Complete — approved |
+
+---
+
+## Phase 1 Units
+
+| Unit ID | Name | Stories | Status |
+|---------|------|---------|--------|
+| U-01 | Token Capture Infrastructure | US-01, US-02, US-06, US-07 | Ready for construction |
+| U-02 | Dashboard Visualisation | US-04, US-05, US-08, US-09 | Blocked on B-05 (tech decision) |
+| U-03 | Provider Adapters | US-01 (adapter logic) | Ready for construction |
+
+**Dependency chain:** U-03 → U-01 → U-02
+
+---
+
+## Phase 1 Bolts
+
+| Bolt | Unit | Title | Status | Parallel |
+|------|------|-------|--------|----------|
+| B-01 | U-03 | Provider Adapter Skeleton + OpenAI | Not started | Parallel with B-02, B-05 |
+| B-02 | U-01 | SQLite Storage Layer | Not started | Parallel with B-01, B-05 |
+| B-03 | U-01 | Real-Time Hook + Malformed Handling | Not started | After B-01, B-02 |
+| B-04 | U-03 | Anthropic Adapter | Not started | Parallel with B-03 |
+| B-05 | U-02 | Technology Decision Gate | Not started | Parallel with B-01, B-02 |
+| B-06 | U-02 | Dashboard Data Query Layer | Not started | After B-02, B-05 |
+| B-07 | U-02 | Marimekko Chart Component | Not started | After B-05; parallel with B-06 |
+| B-08 | U-02 | Dashboard Web Server + Date Filter | Not started | After B-06, B-07 |
+| B-09 | All | End-to-End Validation + NFR Verification | Not started | After all |
+
+**Critical path:** B-01 → B-03 → B-06 → B-08 → B-09 (~14-18 h)
 
 ---
 
@@ -67,31 +97,22 @@ Track and analyze AI token usage for project workflows.
 
 ---
 
-## Key Open Questions (Deferred to Construction)
-
-| ID | Question |
-|----|----------|
-| OQ-01 | Web framework for dashboard UI (Flask, Streamlit, or other) — resolved at technology decision gate |
-| OQ-04 | Workflow label convention — caller-supplied string; defaults to `"default"` |
-| OQ-05 | Marimekko chart metric — total tokens primary; prompt/completion drill-down deferred |
-
----
-
 ## High-Rated Risks
 
 | ID | Risk | Mitigation owner |
 |----|------|-----------------|
-| R-02 | Provider SDK breaking changes | Construction — adapter isolation + pinned deps |
-| R-05 | Workflow label not adopted by developers | Construction — prominent API design |
+| R-02 | Provider SDK breaking changes | B-01, B-04 (adapter isolation + pinned deps) |
+| R-05 | Workflow label not adopted by developers | B-03 (prominent API design) |
 
 ---
 
 ## Next Steps
 
-1. Run `ai-dlc-units` skill to decompose the intent into Units (bounded work blocks).
-2. Complete technology decision gate (OQ-01: web framework + Marimekko chart library).
-3. Clean up placeholder filenames (`src/placeholder_app.py`, `tests/test_placeholder.py`) as first task of construction plan.
-4. Review git remote before pushing Token Usage project commits.
+1. **B-05 Technology Decision Gate** — evaluate web framework (Flask, FastAPI, Streamlit, Dash) and Marimekko chart library; record decision in `docs/02-construction/01-architecture/technology_decisions.md`; obtain human approval. This unblocks B-06 and B-07.
+2. **B-01 + B-02** (parallel with B-05) — Provider Adapter Skeleton and SQLite Storage Layer.
+3. Begin `ai-dlc-technology-decision` skill for the technology decision gate.
+4. Clean up placeholder filenames (`src/placeholder_app.py`, `tests/test_placeholder.py`) as first task of the construction plan.
+5. Review git remote before pushing Token Usage project commits.
 
 ---
 
@@ -99,4 +120,4 @@ Track and analyze AI token usage for project workflows.
 
 - Remote still points at the AI-DLC template source; review before pushing Token Usage project commits.
 - Source and test filenames still contain `placeholder`; contents are real Token Usage implementation/tests.
-- Technology decisions (web framework, chart library) require a recorded Human Selection Gate before ADR approval or downstream use.
+- B-05 Technology Decision Gate must be completed before U-02 (Dashboard) construction begins.
