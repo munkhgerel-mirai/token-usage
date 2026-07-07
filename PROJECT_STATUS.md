@@ -1,7 +1,7 @@
 # Token Usage Project Status
 
 **Last Updated:** 2026-07-07  
-**Status Note:** B-01, B-02, B-03 complete. 51 tests passing. Ready for B-04 (Anthropic adapter) and B-06/B-07/B-08 (dashboard).
+**Status Note:** B-01, B-02, B-03 complete. 51 tests passing. B-04 plan created and pending approval; B-06/B-07/B-08 ready after plan selection.
 
 ---
 
@@ -14,7 +14,7 @@ Track and analyze AI token usage for project workflows.
 ## Current Status
 
 **Phase:** CONSTRUCTION  
-**Status:** B-01, B-02, B-03 COMPLETE — READY FOR B-04 (ANTHROPIC), B-06/B-07/B-08 (DASHBOARD)
+**Status:** B-01, B-02, B-03 COMPLETE — B-04 PLAN PENDING APPROVAL; B-06/B-07/B-08 READY
 
 ---
 
@@ -33,6 +33,7 @@ Track and analyze AI token usage for project workflows.
 - B-05 Technology Decision Gate completed on 2026-07-07. ADR-001 (FastAPI+Uvicorn+Jinja2) and ADR-002 (Plotly) approved by human.
 - B-01, B-02 completed on 2026-07-07. Placeholder filenames cleaned up, B-01 adapters (base + OpenAI), B-02 storage (SQLite, WAL, aggregation) implemented with 17 new tests; 38 total tests passing.
 - B-03 completed on 2026-07-07. Real-time hook (`src/hook.py`) implemented with decorator, direct-response, and context-manager scoped wrapping modes; workflow label support; malformed/storage-error handling; 13 hook tests; 51 total tests passing.
+- B-04 code generation plan created on 2026-07-07 at `docs/02-construction/02-design-plan/code_generation_plan_b04.md`; implementation is pending explicit human approval.
 
 ---
 
@@ -51,6 +52,7 @@ Track and analyze AI token usage for project workflows.
 | Technology decisions | `docs/02-construction/01-architecture/technology_decisions.md` | Complete — ADR-001, ADR-002 approved |
 | Code generation | `docs/02-construction/02-design-plan/code_generation_plan_b01_b02.md` | Complete — B-01, B-02 approved |
 | Code generation B-03 | `docs/02-construction/02-design-plan/code_generation_plan_b03.md` | Complete — B-03 approved |
+| Code generation B-04 | `docs/02-construction/02-design-plan/code_generation_plan_b04.md` | Pending approval |
 | Code generation report | `docs/02-construction/04-code-generation/code_generation_report.md` | Complete |
 | Test results | `docs/02-construction/04-code-generation/test_results.md` | Complete — 51 tests passing |
 
@@ -75,7 +77,7 @@ Track and analyze AI token usage for project workflows.
 | B-01 | U-03 | Provider Adapter Skeleton + OpenAI | Complete | — |
 | B-02 | U-01 | SQLite Storage Layer | Complete | — |
 | B-03 | U-01 | Real-Time Hook + Malformed Handling | **Complete** | — |
-| B-04 | U-03 | Anthropic Adapter | Ready | After B-01 |
+| B-04 | U-03 | Anthropic Adapter | Plan pending approval | After B-01 |
 | B-05 | U-02 | Technology Decision Gate | Complete | — |
 | B-06 | U-02 | Dashboard Data Query Layer | Ready | After B-02 |
 | B-07 | U-02 | Marimekko Chart Component | Ready | Parallel with B-06 |
@@ -127,7 +129,7 @@ Track and analyze AI token usage for project workflows.
 
 ## Next Steps
 
-1. **B-04** (after B-01) — Anthropic Adapter (`src/adapters/anthropic_adapter.py`).
+1. Approve **B-04** code generation plan — Anthropic Adapter (`src/adapters/anthropic_adapter.py`).
 2. **B-06** (after B-02 + B-05) — Dashboard Data Query Layer.
 3. **B-07** (after B-05) — Marimekko Chart Component.
 4. **B-08** (after B-06 + B-07) — Dashboard Web Server + Date Filter.
@@ -138,4 +140,5 @@ Track and analyze AI token usage for project workflows.
 
 - No placeholder filenames remaining (renamed in B-01/B-02).
 - Remote now points at `https://github.com/munkhgerel-mirai/token-usage.git`.
-- No active blockers — B-04 and dashboard Bolts are ready to plan/execute under their approved dependencies.
+- B-04 implementation is gated on explicit approval of `docs/02-construction/02-design-plan/code_generation_plan_b04.md`.
+- No technical blockers — dashboard Bolts are ready to plan/execute under their approved dependencies.
