@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from src.adapters.anthropic_adapter import AnthropicAdapter
 from src.adapters.base import AdapterError
 from src.hook import TokenUsageHook, default_hook
 from src.storage import get_connection
@@ -199,6 +200,25 @@ def test_hook_records_with_custom_workflow() -> None:
     mock_api_call()
 
     assert _usage_rows() == [("openai", "gpt-4o", "test-workflow-label", 100, 40, 140)]
+
+
+def test_hook_records_with_anthropic_adapter() -> None:
+    """Hook writes Anthropic records through the common adapter contract."""
+    hook = TokenUsageHook(adapter=AnthropicAdapter(), workflow="anthropic-workflow")
+    response = {
+        "model": "claude-3-5-sonnet",
+        "usage": {
+            "input_tokens": 80,
+            "output_tokens": 30,
+        },
+    }
+
+    result = hook(response)
+
+    assert result is response
+    assert _usage_rows() == [
+        ("anthropic", "claude-3-5-sonnet", "anthropic-workflow", 80, 30, 110)
+    ]
 
 
 def test_hook_warning_omits_raw_response_content() -> None:
